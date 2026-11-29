@@ -1,6 +1,7 @@
 import {catalogueModels} from './catalogue-models.mjs';
 import {customerProjects,buyerResources,mailerPathSection} from './buyer-actions.mjs';
 import {googleSearchDomains} from './google-search-domains.mjs';
+import {quoteReceiptPath} from './quote-receipt.mjs';
 
 export const productSlugs = new Set([
   'poly-mailers','biodegradable-mailers','poly-bubble-mailers','metallic-bubble-mailers',
@@ -10,7 +11,7 @@ export const productSlugs = new Set([
   'kraft-padded-mailers','colored-honeycomb-paper-rolls','white-nut-pouches'
 ]);
 const formProducts = new Set([...productSlugs,'multiple-products','not-sure']);
-const fixedPaths = new Set(['/', '/products/','/quote/','/industries/','/why-welltroy/',
+const fixedPaths = new Set(['/', '/products/','/quote/',quoteReceiptPath,'/industries/','/why-welltroy/',
   '/about/','/faq/','/reviews/','/ordering/','/privacy/','/catalogue/','/guides/',
   '/materials-and-documents/',
   '/guides/choose-a-mailer/','/guides/mailer-size-for-clothing/',

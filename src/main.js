@@ -4,6 +4,7 @@ import { initializeQuoteBrief } from "./quote-brief.js";
 import { initializeAnalytics, track } from "./analytics.js";
 import { confirmedQuote, errorCategory } from "./analytics-core.mjs";
 import { initializeQuoteRecovery } from './quote-recovery.mjs';
+import { quoteReceiptPath, storeQuoteReceipt } from './quote-receipt.mjs';
 initializeAnalytics();
 
 const emailDialog = document.querySelector('[data-email-dialog]');
@@ -532,6 +533,11 @@ if (quoteForm) {
       if (widget !== undefined) {
         window.turnstile.remove(widget);
         widget = undefined;
+      }
+      try {
+        if (storeQuoteReceipt(window.sessionStorage, result.reference)) window.location.replace(quoteReceiptPath);
+      } catch {
+        // Leave the full confirmation on this page when browser navigation is unavailable.
       }
     } catch {
       if (!completed) track("quote_submit_error",{product_slug:submittedProductSlug,error_category:analyticsFailure});

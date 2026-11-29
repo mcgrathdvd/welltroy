@@ -1,4 +1,4 @@
-const referencePattern = /^WT-\d{6}-[2-9A-HJ-NP-Z]{5}-[2-9A-HJ-NP-Z]{5}$/;
+import { isEnquiryReference } from './quote-receipt.mjs';
 const deliveryStates = {
   EMAIL_SERVICE_UNAVAILABLE: 'Not sent: email service unavailable.',
   DELIVERY_UNCONFIRMED: 'Delivery not confirmed. Contact us before resubmitting to avoid a duplicate.'
@@ -7,8 +7,7 @@ const buyerFields = new Set(['name', 'company', 'email', 'whatsapp', 'product', 
 
 export function failedQuoteAttempt(response, result) {
   if (response?.status !== 502 || response.ok !== false || result?.ok !== false
-    || !Object.hasOwn(deliveryStates, result.code) || typeof result.reference !== 'string' || result.reference.length !== 21
-    || !referencePattern.test(result.reference)) return null;
+    || !Object.hasOwn(deliveryStates, result.code) || !isEnquiryReference(result.reference)) return null;
   return { reference: result.reference, status: deliveryStates[result.code] };
 }
 
