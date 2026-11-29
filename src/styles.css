@@ -376,6 +376,7 @@ textarea { min-height: 130px; resize: vertical; }
 .desktop-whatsapp:hover { background: #0ba74a; }
 .desktop-quote { min-height: 48px; padding: 11px 18px; gap: 10px; border: 1px solid #b89736; border-radius: 999px; background: var(--quote-gold); color: #11150f; font: 750 .875rem/1.4 Archivo, Inter, sans-serif; letter-spacing: .015em; }
 .desktop-quote:hover { background: #dec16a; }
+body.menu-open :is(.desktop-actions, .mobile-actions) { visibility: hidden; }
 .review-card[id] { scroll-margin-top: 100px; }
 
 @media (min-width: 981px) and (max-width: 1100px) {
@@ -394,9 +395,7 @@ textarea { min-height: 130px; resize: vertical; }
   .nav-links .nav-quote { border-radius: 999px; background: var(--orange); color: white; font: 750 .92rem/1.65 Inter, Arial, sans-serif; letter-spacing: normal; box-shadow: none; }
   .nav-quote-desktop { display: none; }
   .nav-quote-mobile { display: inline; }
-  .desktop-actions { display: none; }
   .nav-links > .button { flex-shrink: 0; margin-top: 8px; min-height: 48px; }
-  body.menu-open .mobile-actions { visibility: hidden; }
   .nav-links.open { display: flex; }
   .menu-toggle { display: inline-flex; }
   .page-hero-grid, .split, .quote-layout, .industry-layout, .about-grid, .article-layout, .guide-teaser { grid-template-columns: 1fr; }
@@ -423,7 +422,8 @@ textarea { min-height: 130px; resize: vertical; }
 }
 
 @media (max-width: 640px) {
-  body { padding-bottom: 69px; }
+  .has-quick-contact { padding-bottom: calc(69px + env(safe-area-inset-bottom, 0px)); }
+  .desktop-actions { display: none; }
   .mobile-actions { position: fixed; z-index: 60; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
   .mobile-actions a { display: grid; place-items: center; min-height: 44px; border: 1px solid var(--orange); border-radius: 999px; color: var(--orange); background: #fff; text-decoration: none; font-weight: 700; font-size: .88rem; }
   .mobile-actions a:last-child { background: var(--orange); color: #fff; }
