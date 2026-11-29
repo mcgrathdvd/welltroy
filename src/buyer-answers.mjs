@@ -18,7 +18,7 @@ export const buyerAnswers = [
   {
     id: 'custom-mailer-minimum',
     q: 'What is the MOQ for mailers and garment zipper bags?',
-    a: [coreOrderPolicy.summary, coreOrderPolicy.breakdown, coreOrderPolicy.configuration].join(' '),
+    a: `${coreOrderPolicy.summary} List quantities by size, color and design. Your quote will show the minimum and print setup for each version.`,
     href: '/guides/custom-packaging-500-pieces/', label: 'Check the 500-piece enquiry requirements'
   },
   {
@@ -36,7 +36,7 @@ export const buyerAnswers = [
   {
     id: 'metallic-or-holographic',
     q: 'Can Welltroy supply both metallic and holographic bubble mailers?',
-    a: 'Yes. Welltroy supplies metallic reflective and holographic or rainbow-effect bubble mailers, with samples available for both. A reflective metallic appearance alone does not establish a holographic effect. Send the exact finish reference, size, artwork and quantity so we can confirm the offered surface, printing and sample arrangements.',
+    a: 'Yes. Welltroy supplies metallic reflective and holographic or rainbow-effect bubble mailers, with samples available for both. Compare both finish samples under the lighting you expect to use. Include your preferred finish, size, artwork and quantity in the brief.',
     href: '/products/metallic-bubble-mailers/', label: 'Check both finishes and sample options'
   },
   {
@@ -47,17 +47,17 @@ export const buyerAnswers = [
   },
   {
     id: 'design-or-approval',
-    q: 'Does free design mean my artwork is approved for production?',
-    a: 'No. A free initial design draft is a starting point. Production approval is a separate written confirmation of the final artwork version, material, size, placement, colors and quantity, with a physical reference where required. Keep the approved sample and matching quotation together before bulk production.',
+    q: 'How do I approve artwork for production?',
+    a: 'Approve the final artwork version, material, size, placement, colors and quantity in writing. Use a physical reference when the order calls for one. Keep the approved sample and matching quotation together before bulk production.',
     href: '/guides/logo-artwork-checklist/#approval', label: 'Check the artwork approval steps'
   },
   {
     id: 'comparable-mailer-quotes',
     q: 'What should I compare before choosing a mailer quote?',
-    a: 'Compare the same construction, usable dimensions, material and thickness convention, artwork, quantity per design, sample route and delivery scope before comparing totals. Ask suppliers to identify included, excluded and unresolved charges in writing. Bulk production is typically 15–20 days after payment; shipping time is additional and the start milestone is confirmed in the quotation.',
+    a: 'Compare the same construction, usable dimensions, material and thickness convention, artwork, quantity per design, sample route and delivery scope before comparing totals. Ask suppliers to identify included, excluded and unresolved charges in writing.',
     href: '/guides/compare-custom-mailer-quotes/', label: 'Use the quote comparison worksheet'
   }
 ];
 
-export const homeBuyerAnswers = ['garment-inner-and-outer', 'custom-mailer-minimum', 'free-samples-delivery']
+export const homeBuyerAnswers = ['garment-inner-and-outer', 'mailer-size-dimensions', 'comparable-mailer-quotes']
   .map(id => buyerAnswers.find(answer => answer.id === id));
