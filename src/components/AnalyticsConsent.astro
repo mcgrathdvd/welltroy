@@ -17,5 +17,8 @@ const { pageTitle = 'Welltroy' } = Astro.props;
   .analytics-choice-actions {display:flex;gap:10px;margin-top:12px;}
   .analytics-choice button {flex:1;background:#fff;border:1px solid #203c30;color:#203c30;padding:9px 12px;min-height:44px;border-radius:8px;cursor:pointer;font:inherit;font-size:.85rem;}
   .analytics-choice a {text-decoration:underline;}
-  @media(max-width:700px) {.analytics-choice {bottom:calc(76px + env(safe-area-inset-bottom));left:12px;width:calc(100vw - 24px);padding:12px;}}
+  @media(max-width:700px) {
+    .analytics-choice {bottom:calc(12px + env(safe-area-inset-bottom, 0px));left:12px;width:calc(100vw - 24px);padding:12px;}
+    :global(.has-quick-contact) .analytics-choice {bottom:calc(76px + env(safe-area-inset-bottom, 0px));}
+  }
 </style>
