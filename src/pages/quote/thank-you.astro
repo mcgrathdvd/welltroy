@@ -1,0 +1,43 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { site } from "../../data.mjs";
+import { quoteReceiptPath } from "../../quote-receipt.mjs";
+---
+<Layout title="Enquiry Status | Welltroy" description="Review your packaging enquiry confirmation and next steps." canonicalPath={quoteReceiptPath} noindex>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumbs"><a href="/">Home</a> / <a href="/quote/">Request a Quote</a> / Enquiry status</div>
+      <div data-receipt-missing>
+        <h1>Enquiry Status</h1>
+        <p class="lead">No recent enquiry confirmation is available in this tab. For help checking a previous enquiry, contact our team.</p>
+        <div class="button-row"><a class="button" href="/quote/#quote-form">Open the Enquiry Form</a><a class="text-link" href={`mailto:${site.email}`}>Email Welltroy</a></div>
+      </div>
+      <div data-quote-receipt hidden>
+        <p class="eyebrow">Enquiry sent</p>
+        <h1 tabindex="-1">Thank you for your enquiry</h1>
+        <p class="lead">We’ll review your packaging requirements and reply to the email address you supplied.</p>
+        <p><strong>Enquiry reference</strong><br /><code data-receipt-reference></code></p>
+        <p>Include this reference if you need to <a class="text-link" data-receipt-follow-up href={`mailto:${site.email}`}>email us with more details</a>.</p>
+        <div class="button-row"><a class="button" href="/products/">Browse Products</a><a class="text-link" href="/quote/#quote-form">Start a new enquiry</a></div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { readQuoteReceipt } from "../../quote-receipt.mjs";
+  try {
+    const reference = readQuoteReceipt(window.sessionStorage);
+    if (reference) {
+      const receipt = document.querySelector<HTMLElement>('[data-quote-receipt]')!;
+      const followUp = receipt.querySelector<HTMLAnchorElement>('[data-receipt-follow-up]')!;
+      receipt.querySelector('[data-receipt-reference]')!.textContent = reference;
+      followUp.href += '?subject=' + encodeURIComponent(`Follow-up: ${reference}`);
+      document.querySelector<HTMLElement>('[data-receipt-missing]')!.hidden = true;
+      receipt.hidden = false;
+      receipt.querySelector('h1')?.focus();
+    }
+  } catch {
+    // Keep the generic state visible if session storage is unavailable.
+  }
+</script>
