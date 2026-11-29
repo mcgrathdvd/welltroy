@@ -90,7 +90,12 @@ export function sanitizeEvent(name, details, path, title) {
     result.brief_type = details.brief_type;
   }
   if (name === 'quote_submit_error') result.error_category = errors.has(details?.error_category) ? details.error_category : 'delivery_unconfirmed';
-  if (name === 'whatsapp_click') result.contact_stage = 'outbound';
+  if (name === 'whatsapp_click') {
+    result.contact_stage = 'outbound';
+    if (cleanPath === '/quote/' && details?.contact_placement === 'quote-mobile-help') {
+      result.contact_placement = details.contact_placement;
+    }
+  }
   if (name === 'quote_cta_click') {
     result.placement = placements.has(details?.placement) ? details.placement : 'content';
     if (result.placement === 'customer-project') {

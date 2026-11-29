@@ -287,6 +287,8 @@ if (quoteForm) {
     dragDepth = 0;
     dropzone.classList.remove('is-dragging');
     addFiles([...event.dataTransfer.files]);
+    startedQuoteEditing = true;
+    updateMobileHelp();
   });
   const showStatus = (message, state = 'error') => {
     status.textContent = message;
@@ -302,6 +304,27 @@ if (quoteForm) {
   let ready = false;
   let sending = false;
   let initializing = false;
+  let startedQuoteEditing = false;
+  const mobileHelp = document.querySelector('[data-quote-mobile-help]');
+  const quoteControl = 'input, select, textarea, [contenteditable="true"]';
+  const updateMobileHelp = () => {
+    if (!mobileHelp) return;
+    const focused = document.activeElement;
+    const editing = formFields.contains(focused) && focused.matches(quoteControl);
+    const needsHelp = hasSubmissionError || ['error', 'expired'].includes(servicePanel.dataset.state);
+    mobileHelp.hidden = completed || sending || editing || dragDepth > 0 || (startedQuoteEditing && !needsHelp);
+  };
+  const recordQuoteEdit = event => {
+    if (!event.target.matches(quoteControl)) return;
+    startedQuoteEditing = true;
+    updateMobileHelp();
+  };
+  formFields.addEventListener('input', recordQuoteEdit);
+  formFields.addEventListener('change', recordQuoteEdit);
+  quoteForm.addEventListener('focusin', updateMobileHelp);
+  quoteForm.addEventListener('focusout', () => queueMicrotask(updateMobileHelp));
+  dropzone.addEventListener('dragenter', updateMobileHelp);
+  dropzone.addEventListener('dragleave', updateMobileHelp);
   const showService = (message, state, canRetry = false) => {
     serviceStatus.textContent = message;
     servicePanel.dataset.state = state;
@@ -312,6 +335,7 @@ if (quoteForm) {
     fallback.hidden = false;
     if (needsHelp || hasSubmissionError) fallback.open = true;
     submitHint.textContent = state === 'ready' ? '' : needsHelp ? 'Submission is unavailable until the connection and security check are ready. Use the contact options below or check the status in this form.' : 'Complete the security check in this form before sending.';
+    updateMobileHelp();
   };
   const loadVerification = () => {
     if (window.turnstile?.render) return Promise.resolve();
@@ -462,6 +486,7 @@ if (quoteForm) {
   quoteForm.querySelector('[data-new-enquiry]').addEventListener('click', () => {
     if (!completed) return;
     completed = false;
+    startedQuoteEditing = false;
     quoteForm.dispatchEvent(new Event("welltroy:new-enquiry"));
     hasSubmissionError = false;
     quoteForm.reset();
@@ -485,6 +510,7 @@ if (quoteForm) {
     if (!ready || sending || completed || !quoteForm.reportValidity()) return;
     quoteRecovery.clear();
     sending = true;
+    updateMobileHelp();
     hasSubmissionError = false;
     fallback.open = false;
     status.classList.remove('show');
@@ -553,6 +579,7 @@ if (quoteForm) {
       submit.disabled = true;
       submit.textContent = 'Send My Enquiry';
       quoteForm.removeAttribute('aria-busy');
+      updateMobileHelp();
       if (!completed && widget !== undefined) {
         showService(emailUnavailable
           ? 'Your enquiry was not sent because our email service could not connect. Please use email or WhatsApp below. Your details and files remain on this page.'
