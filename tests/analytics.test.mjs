@@ -8,6 +8,15 @@ import {buyerLinkAction,projectForQuote,buyerResources} from '../src/buyer-actio
 test('product allowlist matches all actual catalogue pages',()=>{
   assert.deepEqual([...productSlugs].sort(),products.map(p=>p.slug).sort());
 });
+test('WhatsApp help records only the allowlisted quote-page outbound placement', () => {
+  const details = {contact_placement:'quote-mobile-help',message:'buyer@example.com'};
+  const event = sanitizeEvent('whatsapp_click', details, '/quote/');
+  assert.equal(event.contact_stage, 'outbound');
+  assert.equal(event.contact_placement, 'quote-mobile-help');
+  assert.equal(Object.hasOwn(event, 'message'), false);
+  assert.equal(Object.hasOwn(sanitizeEvent('whatsapp_click', details, '/'), 'contact_placement'), false);
+  assert.equal(Object.hasOwn(sanitizeEvent('whatsapp_click', {contact_placement:'buyer@example.com'}, '/quote/'), 'contact_placement'), false);
+});
 test('events discard arbitrary personal data, query strings, fragments and enquiry references',()=>{
   const data=sanitizeEvent('quote_submit_success',{product_slug:'poly-mailers',email:'buyer@example.com',phone:'123',message:'private',files:['logo.ai'],reference:'internal-id',page_location:'https://evil.invalid/?email=buyer'},'/quote/?email=buyer@example.com#secret');
   assert.deepEqual(data,{page_path:'/quote/',page_location:'https://welltroy.com/quote/',page_title:'Welltroy',product_slug:'poly-mailers'});

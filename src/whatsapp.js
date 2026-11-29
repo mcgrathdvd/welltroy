@@ -24,6 +24,7 @@ if (dialog && typeof dialog.showModal === 'function') {
     const url = new URL(link.href);
     if (url.hostname !== 'wa.me' || url.pathname !== `/${number}`) return;
     event.preventDefault();
+    continueLink.dataset.whatsappPlacement = link.dataset.whatsappPlacement || '';
     baseMessage = url.searchParams.get('text') || `Hi Welltroy, I would like a quote for custom packaging.\nProduct:\nQuantity:\nSize:\nDestination:`;
     message.value = baseMessage;
     include.checked = false;

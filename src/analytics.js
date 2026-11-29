@@ -146,7 +146,7 @@ export function initializeAnalytics() {
             } else track(action.name,action.details);
           }
           if (url.protocol === 'mailto:') track('email_click');
-          if (url.hostname === 'wa.me') track('whatsapp_click');
+          if (url.hostname === 'wa.me') track('whatsapp_click',{contact_placement:link.dataset.whatsappPlacement});
           if (url.origin === location.origin && url.pathname === '/quote/') {
             const slug = url.searchParams.get('product') || location.pathname.match(/^\/products\/([^/]+)\/$/)?.[1];
             const section = link.closest?.('#poly-mailer-case,#lumiere-case,#verdant-case');
