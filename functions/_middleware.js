@@ -1,3 +1,48 @@
+const publicHtmlPaths = new Set(['/', '/products/poly-mailers/', '/products/poly-bubble-mailers/']);
+const browserRevalidation = 'public, max-age=0, must-revalidate';
+const cacheHeader = 'X-Welltroy-HTML-Cache';
+
+async function publicHtmlResponse(context, url) {
+  const { request } = context;
+  const cache = globalThis.caches?.default;
+  if (!cache || request.method !== 'GET' || url.origin !== 'https://welltroy.com' ||
+      url.search || !publicHtmlPaths.has(url.pathname) ||
+      [...request.headers.keys()].some(name =>
+        ['authorization', 'cookie', 'range', 'cache-control', 'pragma'].includes(name) || name.startsWith('if-'))) {
+    return context.next();
+  }
+
+  const keyUrl = new URL(url);
+  keyUrl.searchParams.set('__wt_html_cache', 'v1');
+  const key = new Request(keyUrl);
+  const cached = await cache.match(key).catch(() => undefined);
+  if (cached) {
+    const response = new Response(cached.body, cached);
+    response.headers.delete('Age');
+    response.headers.set('Cache-Control', browserRevalidation);
+    response.headers.set(cacheHeader, 'HIT');
+    return response;
+  }
+
+  const upstream = await context.next();
+  const { headers } = upstream;
+  const cacheControl = headers.get('Cache-Control');
+  if (upstream.status !== 200 || !/^text\/html(?:;|$)/i.test(headers.get('Content-Type') || '') ||
+      headers.has('Set-Cookie') || headers.has('Content-Encoding') ||
+      (cacheControl && cacheControl !== browserRevalidation) ||
+      (headers.get('Vary') || '').split(',').some(value => !['', 'accept-encoding'].includes(value.trim().toLowerCase()))) {
+    return upstream;
+  }
+
+  const response = new Response(upstream.body, upstream);
+  const edgeCopy = response.clone();
+  edgeCopy.headers.set('Cache-Control', 'public, max-age=60');
+  context.waitUntil(cache.put(key, edgeCopy).catch(() => {}));
+  response.headers.set('Cache-Control', browserRevalidation);
+  response.headers.set(cacheHeader, 'MISS');
+  return response;
+}
+
 function protectResponse(response, url) {
   // Upstream redirects and asset responses can have immutable headers.
   const protectedResponse = new Response(response.body, response);
@@ -60,5 +105,5 @@ export async function onRequest(context) {
     url.protocol = 'https:';
     return protectResponse(Response.redirect(url.toString(), ['GET', 'HEAD'].includes(context.request.method) ? 301 : 308), requestUrl);
   }
-  return protectResponse(await context.next(), requestUrl);
+  return protectResponse(await publicHtmlResponse(context, requestUrl), requestUrl);
 }
