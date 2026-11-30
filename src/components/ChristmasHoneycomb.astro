@@ -1,0 +1,48 @@
+---
+import HoneycombMedia from './HoneycombMedia.astro';
+
+const { compact = false } = Astro.props;
+const giftPage = '/industries/homeware-gift-honeycomb-wrap/';
+const anchor = 'christmas-gift-packaging';
+---
+{compact ? (
+  <div class="christmas-entry" data-christmas-wrap>
+    <div class="container christmas-entry-inner">
+      <p><strong>Christmas Gift Packaging</strong><span>Kraft and colored honeycomb paper rolls in stock.</span></p>
+      <a class="text-link" href={`${giftPage}#${anchor}`}>View Christmas packing options →</a>
+    </div>
+  </div>
+) : (
+  <section class="section section-soft christmas-section" id={anchor} aria-labelledby="christmas-gift-heading" data-christmas-wrap>
+    <div class="container">
+      <div class="section-head"><div>
+        <h2 id="christmas-gift-heading">Christmas Gift Packaging for Retailers &amp; Brands</h2>
+        <p class="lead">Wrap gift boxes, bottles and holiday sets in kraft or colored honeycomb paper. Both roll ranges are in stock, with orders starting at one complete roll.</p>
+      </div></div>
+      <HoneycombMedia variant="gifts" />
+      <p class="christmas-delivery">For your holiday order, send the roll width, color, number of rolls, destination postcode and required arrival date. We’ll confirm availability for your quantity and estimate delivery before you order.</p>
+      <div class="button-row">
+        <a class="button" href="/quote/?product=honeycomb-paper-rolls#quote-form" data-quote-placement="industry-plan">Check Kraft Roll Availability</a>
+        <a class="button button-secondary" href="/quote/?product=colored-honeycomb-paper-rolls#quote-form" data-quote-placement="industry-plan">Check Colored Roll Availability</a>
+        <a class="text-link" href="/guides/honeycomb-paper-wrap-bottles-gifts/#usage-calculator">Estimate rolls ↓</a>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  // End the 2026 campaign after Christmas Day across the markets it serves.
+  if (Date.now() >= Date.parse('2026-12-26T12:00:00Z')) {
+    document.querySelectorAll('[data-christmas-wrap]').forEach(section => section.remove());
+  }
+</script>
+
+<style>
+  .christmas-entry { background: var(--cream); border-block: 1px solid var(--line); }
+  .christmas-entry-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding-block: 16px; }
+  .christmas-entry p { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; }
+  .christmas-entry span { color: var(--muted); }
+  .christmas-section { scroll-margin-top: 110px; }
+  .christmas-delivery { max-width: 70ch; margin: 24px 0 18px; }
+  .christmas-section .button { white-space: normal; text-align: center; }
+</style>

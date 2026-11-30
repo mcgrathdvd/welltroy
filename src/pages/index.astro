@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import ProductCard from "../components/ProductCard.astro";
 import Faq from "../components/Faq.astro";
 import ProductionPhoto from "../components/ProductionPhoto.astro";
+import ChristmasHoneycomb from "../components/ChristmasHoneycomb.astro";
 import { products, productGroups, site } from "../data.mjs";
 import { reviews } from "../reviews.mjs";
 import { catalogue } from "../ordering.mjs";
@@ -50,6 +51,7 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
       <div class="button-row hero-wide-actions"><a class="button" href="/quote/#quote-form" data-quote-placement="hero">Request a Custom Quote <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="/products/">View Products <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
+  <ChristmasHoneycomb compact />
   <section class="hero-stats" aria-label="Starting order and sample information">
     <div class="container">
       <div class="hero-stats-grid">
