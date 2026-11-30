@@ -2,6 +2,7 @@ import {catalogueModels} from './catalogue-models.mjs';
 import {customerProjects,buyerResources,mailerPathSection} from './buyer-actions.mjs';
 import {googleSearchDomains} from './google-search-domains.mjs';
 import {quoteReceiptPath} from './quote-receipt.mjs';
+import {verificationFailures} from './quote-verification-metrics.mjs';
 
 export const productSlugs = new Set([
   'poly-mailers','biodegradable-mailers','poly-bubble-mailers','metallic-bubble-mailers',
@@ -33,6 +34,7 @@ const fixedPaths = new Set(['/', '/products/','/quote/',quoteReceiptPath,'/indus
   '/industries/homeware-gift-honeycomb-wrap/',
   '/industries/beauty-holographic-bubble-mailers/']);
 const names = new Set(['page_view','view_product','quote_start','quote_submit_success',
+  'quote_verification_passed','quote_verification_failed','quote_verification_expired',
   'quote_submit_error','whatsapp_click','email_click','quote_cta_click','select_size','download_catalogue','sample_interest',
   'customer_project_open','buyer_resource_download','mailer_path_click','quote_brief_start','quote_brief_continue','size_comparison']);
 const errors = new Set(['request_rejected','service_unavailable','delivery_unconfirmed']);
@@ -82,6 +84,14 @@ export function sanitizeEvent(name, details, path, title) {
   const cleanPath = safePath(path);
   if (!names.has(name) || !cleanPath) return null;
   const result = {page_path:cleanPath, page_location:`https://welltroy.com${cleanPath}`, page_title:safeTitle(title)};
+  if (name.startsWith('quote_verification_')) {
+    if (cleanPath !== '/quote/') return null;
+    if (name === 'quote_verification_failed') {
+      if (!verificationFailures.has(details?.verification_reason)) return null;
+      result.verification_reason = details.verification_reason;
+    }
+    return result;
+  }
   if (name === 'view_product') {
     if (!productSlugs.has(details?.product_slug)) return null;
     result.product_slug = details.product_slug;
