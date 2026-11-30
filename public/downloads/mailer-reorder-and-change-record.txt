@@ -1,0 +1,36 @@
+WELLTROY — MAILER REORDER AND SPECIFICATION CHANGE RECORD
+Updated: 30 November 2026
+Guide: https://welltroy.com/guides/custom-mailer-sample-approval/#reorder-checklist
+
+Complete one record per product, size, color and artwork version.
+For garment packaging, use separate records for the inner bag and outer mailer.
+
+1. IDENTIFY THE APPROVED VERSION
+Previous order or quotation number:
+Product model / buyer SKU:
+Approved specification revision and date:
+Retained physical sample reference:
+Approved artwork / print and label layout revision:
+Previous material, usable dimensions, finish and closure:
+
+2. DESCRIBE THE NEW ORDER
+Request type: same specification / artwork change / size, material or closure change
+New quantity for this version:
+Destination and required arrival date:
+Requested changes (for each item, enter previous spec and proposed spec):
+Any supplier-proposed substitutions to review:
+
+3. CONFIRM THE WORK TO REPEAT
+Updated proof, artwork revision and approval reference, if required:
+Physical sample reference or agreed sample route, if required:
+Checks to repeat (packed fit, opening, seal, print, label or other):
+Result or evidence per check:
+Open item, owner and due date:
+
+4. MATCH THE QUOTE AND APPROVAL
+Updated quotation number, date and quoted specification revision:
+Quantity, currency and current unit price:
+Setup or sample charges and agreed delivery scope:
+Production and delivery milestones:
+Final approved sample or proof reference:
+Approved by and date:

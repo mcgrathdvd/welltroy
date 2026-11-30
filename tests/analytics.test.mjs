@@ -357,6 +357,7 @@ test('all published buyer templates have one fixed download identifier and packa
     ['bubble-mailer-brief','poly-bubble-mailers','bubble-mailer-quote-brief.txt'],
     ['packaging-quality-brief','multiple-products','packaging-quality-review-brief.txt'],
     ['mailer-sample-check','multiple-products','mailer-label-and-sample-check.txt'],
+    ['mailer-reorder-record','multiple-products','mailer-reorder-and-change-record.txt'],
     ['bubble-quote-comparison','poly-bubble-mailers','bubble-mailer-quote-comparison.txt'],
     ['garment-selection-brief','multiple-products','garment-bag-selection-brief.txt'],
     ['garment-sample-record','zipper-bags','garment-bag-sample-approval.txt'],

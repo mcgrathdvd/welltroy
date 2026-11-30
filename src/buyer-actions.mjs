@@ -11,6 +11,7 @@ export const buyerResources = new Map([
   ['bubble-mailer-brief', {product:'poly-bubble-mailers', path:'/downloads/bubble-mailer-quote-brief.txt'}],
   ['packaging-quality-brief', {product:'multiple-products', path:'/downloads/packaging-quality-review-brief.txt'}],
   ['mailer-sample-check', {product:'multiple-products', path:'/downloads/mailer-label-and-sample-check.txt'}],
+  ['mailer-reorder-record', {product:'multiple-products', path:'/downloads/mailer-reorder-and-change-record.txt'}],
   ['bubble-quote-comparison', {product:'poly-bubble-mailers', path:'/downloads/bubble-mailer-quote-comparison.txt'}],
   ['garment-selection-brief', {product:'multiple-products', path:'/downloads/garment-bag-selection-brief.txt'}],
   ['garment-sample-record', {product:'zipper-bags', path:'/downloads/garment-bag-sample-approval.txt'}],
