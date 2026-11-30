@@ -5,6 +5,7 @@ import { initializeAnalytics, track } from "./analytics.js";
 import { confirmedQuote, errorCategory } from "./analytics-core.mjs";
 import { initializeQuoteRecovery } from './quote-recovery.mjs';
 import { quoteReceiptPath, storeQuoteReceipt } from './quote-receipt.mjs';
+import { createVerificationReporter } from './quote-verification-metrics.mjs';
 initializeAnalytics();
 
 const emailDialog = document.querySelector('[data-email-dialog]');
@@ -304,6 +305,7 @@ if (quoteForm) {
   let ready = false;
   let sending = false;
   let initializing = false;
+  let verificationAttempt = 0;
   let startedQuoteEditing = false;
   const mobileHelp = document.querySelector('[data-quote-mobile-help]');
   const quoteControl = 'input, select, textarea, [contenteditable="true"]';
@@ -362,6 +364,11 @@ if (quoteForm) {
   };
   const initializeService = async () => {
     if (initializing || sending || completed) return;
+    const attempt = ++verificationAttempt;
+    const report = createVerificationReporter((event, details) => {
+      if (!completed && attempt === verificationAttempt) track(event, details);
+    });
+    let failureReason = 'service_unavailable';
     initializing = true;
     ready = false;
     submit.disabled = true;
@@ -378,43 +385,51 @@ if (quoteForm) {
       if (!response.ok) throw new Error();
       const config = await response.json();
       if (!config.ready || !config.siteKey) throw new Error();
+      failureReason = 'script_unavailable';
       await loadVerification();
+      failureReason = 'widget_error';
       showService('Complete the security check to enable online submission. You can fill in your details below.', 'waiting');
       widget = window.turnstile.render('[data-turnstile]', {
         // Compact fits 320px screens and stays safe when a desktop window is narrowed.
         sitekey: config.siteKey, action: 'quote', size: 'compact', theme: 'light',
         callback: () => {
           if (completed) return;
+          report('passed');
           ready = true;
           submit.disabled = sending;
           showService('Online enquiry is ready. Fill in your details below and send when ready.', 'ready');
         },
         'expired-callback': () => {
           if (completed) return;
+          report('expired');
           ready = false;
           submit.disabled = true;
           showService('The security check has expired. Select Try again to verify. Your details and files remain on this page.', 'expired', true);
         },
         'timeout-callback': () => {
           if (completed) return;
+          report('timeout');
           ready = false;
           submit.disabled = true;
           showService('The security check timed out. Try again, or use email or WhatsApp below. Your details and files remain on this page.', 'expired', true);
         },
         'unsupported-callback': () => {
           if (completed) return;
+          report('unsupported');
           ready = false;
           submit.disabled = true;
           showService('This browser could not complete the security check. Open this page in an up-to-date browser, or copy your enquiry below to contact us.', 'error', true);
         },
         'error-callback': () => {
           if (completed) return;
+          report('widget_error');
           ready = false;
           submit.disabled = true;
           showService('The security check could not load. Try again, or contact us by email or WhatsApp. Your details and files remain on this page.', 'error', true);
         }
       });
     } catch {
+      report(failureReason);
       showService('Online submission is currently unavailable. Please email us or contact us on WhatsApp, or try again. Your details and files remain on this page.', 'error', true);
     } finally {
       initializing = false;
