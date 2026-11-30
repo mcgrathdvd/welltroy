@@ -7,7 +7,7 @@ function protectResponse(response, url) {
   headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   if (url.protocol === 'https:' && ['welltroy.com', 'www.welltroy.com'].includes(url.hostname)) {
     // Host-only: do not impose HTTPS policy on unrelated mail or other subdomains.
-    headers.set('Strict-Transport-Security', 'max-age=15768000');
+    headers.set('Strict-Transport-Security', 'max-age=31536000');
   }
   if (url.hostname === 'welltroy.pages.dev' || url.hostname.endsWith('.welltroy.pages.dev')) {
     headers.set('X-Robots-Tag', 'noindex, nofollow');
