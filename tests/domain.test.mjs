@@ -31,7 +31,7 @@ test('retired catalogue and company pages redirect once to their matching curren
      const target=new URL(destination,'https://welltroy.com');target.search='?utm_source=old-link';
      assert.equal(response.status,301);
      assert.equal(response.headers.get('location'),target.href);
-     assert.equal(response.headers.get('strict-transport-security'),'max-age=15768000');
+     assert.equal(response.headers.get('strict-transport-security'),'max-age=31536000');
     }
    }
   }

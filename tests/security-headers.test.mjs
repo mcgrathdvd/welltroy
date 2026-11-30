@@ -18,7 +18,7 @@ test('HTML security policy preserves streaming response, cache and verification 
   assert.equal(original.headers.get('X-Frame-Options'), null);
   assert.equal(response.headers.get('X-Frame-Options'), 'DENY');
   assert.equal(response.headers.get('Content-Security-Policy'), "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'");
-  assert.equal(response.headers.get('Strict-Transport-Security'), 'max-age=15768000');
+  assert.equal(response.headers.get('Strict-Transport-Security'), 'max-age=31536000');
   assert.equal(response.headers.get('X-Robots-Tag'), null);
 });
 
@@ -64,6 +64,6 @@ test('immutable www and legacy redirects retain targets, queries and method sema
     const response = await request(url, null, method);
     assert.equal(response.status,status);
     assert.equal(response.headers.get('Location'),target);
-    assert.equal(response.headers.get('Strict-Transport-Security'),'max-age=15768000');
+    assert.equal(response.headers.get('Strict-Transport-Security'),'max-age=31536000');
   }
 });
