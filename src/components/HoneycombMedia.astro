@@ -23,7 +23,11 @@ const guideViews = [
   { source: steps, crop: [52, 59, 44, 29], alt: "Wrapped items and paper fill arranged inside a box", title: "4. Check the carton", caption: "Pack the wrapped item and check how much it can move." }
 ];
 const dispenserView = { source: dispenser, crop: [4, 26, 90, 47], alt: "Bench dispenser holding a brown honeycomb paper roll and white interleaf", title: "Two-roll dispenser", caption: "Confirm the core fit, interleaf and included accessories in your quote." };
-const photos = variant === "guide" ? [...guideViews, dispenserView] : variant === "colors" ? colorViews : productViews;
+const photos = {
+  guide: [...guideViews, dispenserView],
+  colors: colorViews,
+  gifts: [productViews[1], colorViews[0]],
+}[variant] ?? productViews;
 const views = await Promise.all(photos.map(async ({ source, crop, alt, title, caption }) => {
   const [x, y, width, height] = crop;
   return {
