@@ -174,20 +174,35 @@ const coreRelated = {
   'zipper-bags': ['poly-mailers', 'poly-bubble-mailers', 'yellow-kraft-bubble-mailers']
 };
 const related = coreRelated[product.slug]?.map(slug => products.find(item => item.slug === slug)) || products.filter((item) => item.group === product.group && item.slug !== product.slug).sort((a, b) => Number(b.slug === product.parentSlug) - Number(a.slug === product.parentSlug)).slice(0, 3);
-// These made-to-order ranges have no public price or product-specific ratings.
-// Describe the catalogue page without claiming eligibility for Product rich results.
+const productUrl = `${site.origin}/products/${product.slug}/`;
+const productImage = new URL(visual.imageFull, site.origin).toString();
+// The two core ranges are quoted per configuration and have no public offer.
+const productSchema = isCoreMailerLanding ? {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": `${productUrl}#product`,
+  url: productUrl,
+  name: pageHeading,
+  description: product.intro,
+  image: productImage,
+  category: product.group,
+  material: product.slug === "poly-mailers" ? "PE film" : "LDPE exterior with bubble cushioning",
+  mainEntityOfPage: { "@id": `${productUrl}#webpage` }
+} : undefined;
 const pageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": `${site.origin}/products/${product.slug}/#webpage`,
-  url: `${site.origin}/products/${product.slug}/`,
+  "@id": `${productUrl}#webpage`,
+  url: productUrl,
   name: `${product.name} | Welltroy`,
   description: product.intro,
   ...(contentModified ? { dateModified: contentModified } : {}),
-  image: `${site.origin}${visual.imageFull}`,
+  image: productImage,
   publisher: { "@id": `${site.origin}/#organization` },
   isPartOf: { "@id": `${site.origin}/#website` },
-  about: { "@type": "Thing", name: product.name, description: product.intro },
+  ...(productSchema
+    ? { mainEntity: { "@id": productSchema["@id"] } }
+    : { about: { "@type": "Thing", name: product.name, description: product.intro } }),
   breadcrumb: { "@id": `${site.origin}/products/${product.slug}/#breadcrumb` }
 };
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: productFaqs.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) };
@@ -206,7 +221,7 @@ const suppliedImageCopy = {
 const imageDescription = honeycombVariant === "colors" ? "Black, white, red and kraft brown honeycomb paper rolls" : suppliedImageCopy[product.slug]?.alt ?? product.imageDescription ?? `Welltroy ${product.name} ${product.isNew ? "product reference" : "custom branding illustration"}`;
 const imageNote = honeycombVariant === "colors" ? "Photographed color examples. Ask which colors are available for your roll specification." : suppliedImageCopy[product.slug]?.note ?? product.imageNote ?? `${product.isNew ? "Product reference" : "Custom branding illustration"}. Final specification confirmed with your quote.`;
 ---
-<Layout title={pageTitle} description={product.meta} canonicalPath={`/products/${product.slug}/`} schemas={[pageSchema, faqSchema, breadcrumbSchema]} ogImage={visual.imageFull} ogImageAlt={imageDescription}>
+<Layout title={pageTitle} description={product.meta} canonicalPath={`/products/${product.slug}/`} schemas={[pageSchema, faqSchema, breadcrumbSchema, ...(productSchema ? [productSchema] : [])]} ogImage={visual.imageFull} ogImageAlt={imageDescription}>
   <section class={`page-hero product-hero${product.slug === "custom-stand-up-pouches" ? " product-hero-pouch" : ""}`}>
     <div class="container product-hero-grid">
       <div class="product-heading">
