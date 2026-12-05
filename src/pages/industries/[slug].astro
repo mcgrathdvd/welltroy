@@ -16,6 +16,8 @@ export function getStaticPaths() {
 const {plan}=Astro.props;
 const route=`/industries/${plan.slug}/`;
 const quote=`/quote/?product=${plan.productSlug}#quote-form`;
+const beautyLaunch=plan.slug === 'beauty-holographic-bubble-mailers';
+const productPath=`/products/${plan.productSlug}/`;
 const whatsapp=`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(plan.whatsapp)}`;
 const visual=await getProductVisual({apparel:apparelImage,beauty:beautyImage,paper:paperImage,pouch:pouchImage,wrap:wrapImage}[plan.imageKey]);
 const published=plan.datePublished || '2026-10-30';
@@ -36,7 +38,20 @@ const breadcrumbs={'@context':'https://schema.org','@type':'BreadcrumbList',item
 ---
 <Layout title={plan.seoTitle} description={plan.description} canonicalPath={route} schemas={[schema,breadcrumbs]} quoteProduct={plan.productSlug} contactContext={plan.title} ogImage={visual.imageFull} ogImageAlt={plan.imageAlt}>
   <section class="page-hero"><div class="container industry-plan-hero">
-    <div><div class="breadcrumbs"><a href="/">Home</a> / <a href="/industries/">Industries</a> / {plan.title}</div><p class="eyebrow">{plan.eyebrow}</p><h1>{plan.title}</h1><p class="lead">{plan.intro}</p><p class="muted">By <a href="/about/">Welltroy</a> · Updated <time datetime={modified}>{dateLabel}</time></p><div class="button-row"><a class="button" href={quote} data-quote-placement="industry-hero">Discuss This Packaging Project</a><a class="text-link" href={`/products/${plan.productSlug}/`}>View product specifications →</a></div></div>
+    <div>
+      <div class="breadcrumbs"><a href="/">Home</a> / <a href="/industries/">Industries</a> / {plan.title}</div>
+      <p class="eyebrow">{plan.eyebrow}</p><h1>{plan.title}</h1><p class="lead">{plan.intro}</p>
+      <p class="muted">By <a href="/about/">Welltroy</a> · Updated <time datetime={modified}>{dateLabel}</time></p>
+      <div class="button-row">
+        {beautyLaunch ? <>
+          <a class="button" href={`${productPath}?finish=holographic#quote-brief`} data-quote-placement="industry-hero">Build a Holographic Mailer Quote Brief</a>
+          <a class="text-link" href={`${productPath}#catalogue-sizes`}>Compare catalogue sizes →</a>
+        </> : <>
+          <a class="button" href={quote} data-quote-placement="industry-hero">Discuss This Packaging Project</a>
+          <a class="text-link" href={productPath}>View product specifications →</a>
+        </>}
+      </div>
+    </div>
     <figure><img src={visual.image} srcset={visual.imageSrcSet} sizes="(max-width: 850px) calc(100vw - 40px), 420px" alt={plan.imageAlt} width={visual.imageWidth} height={visual.imageHeight} decoding="async" fetchpriority="high"/><figcaption>{plan.imageNote || 'Packaging illustration · final construction and artwork confirmed by sample.'}</figcaption></figure>
   </div></section>
   {plan.slug === 'homeware-gift-honeycomb-wrap' && <ChristmasHoneycomb />}
