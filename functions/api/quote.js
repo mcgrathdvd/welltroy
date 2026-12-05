@@ -2,7 +2,7 @@ import nodemailer from 'nodemailer';
 import { Buffer } from 'node:buffer';
 import { smtpHost, openSmtpSocket } from '../../src/quote-smtp.mjs';
 import { products } from '../../src/product-data.mjs';
-import { assistedChoices } from '../../src/quote-options.mjs';
+import { assistedChoices, isHoneycombQuote } from '../../src/quote-options.mjs';
 import { uploadLimits, uploadTypes, validateUploadFiles, attachmentName } from '../../src/quote-upload.mjs';
 
 const reply = (status, data) => Response.json(data, {
@@ -61,6 +61,18 @@ export async function onRequest({ request, env }) {
   if (['name', 'email', 'product', 'quantity', 'destination'].some((key) => !fields[key]) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) return reply(400, { ok: false });
   const product = [...products, ...assistedChoices].find((item) => item.slug === fields.product);
   if (!product) return reply(400, { ok: false, message: 'Please choose a product or an assisted enquiry option.' });
+  if (isHoneycombQuote(fields.product)) {
+    const postalCode = payload.postalCode ?? '';
+    const arrivalDate = payload.arrivalDate ?? '';
+    if (typeof postalCode !== 'string' || postalCode.length > 32 || /[\r\n\x00]/.test(postalCode)) return reply(400, { ok: false, message: 'Please check the delivery postcode.' });
+    if (typeof arrivalDate !== 'string' || (arrivalDate && !/^\d{4}-\d{2}-\d{2}$/.test(arrivalDate))) return reply(400, { ok: false, message: 'Please check the required arrival date.' });
+    if (arrivalDate) {
+      const date = new Date(`${arrivalDate}T00:00:00Z`);
+      if (!Number.isFinite(date.getTime()) || !date.toISOString().startsWith(arrivalDate)) return reply(400, { ok: false, message: 'Please check the required arrival date.' });
+    }
+    if (postalCode.trim()) fields['Delivery postcode'] = postalCode.trim();
+    if (arrivalDate) fields['Required arrival date'] = arrivalDate;
+  }
   if (assistedChoices.some((item) => item.slug === fields.product) && !fields.message) {
     return reply(400, { ok: false, message: 'Please describe your products or what you need to pack in the requirements field.' });
   }

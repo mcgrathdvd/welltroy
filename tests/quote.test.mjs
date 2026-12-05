@@ -39,6 +39,22 @@ test('quote delivery and validation contract',async t=>{
    const response=await onRequest({request:new Request(url,{method:'POST',headers:{Origin:'https://welltroy.example'},body:form}),env});
    assert.equal(response.status,200);assert.equal(messages.at(-1).attachments[0].content.toString(),'QA artwork notes');assert.equal(messages.at(-1).attachments[0].filename,'notes.txt');
   });
+  await t.test('honeycomb delivery details reach the sales email and invalid dates are rejected',async()=>{
+   for (const product of ['honeycomb-paper-rolls', 'colored-honeycomb-paper-rolls']) {
+    const form = new FormData();
+    Object.entries({...valid, product, postalCode:' SW1A 1AA ', arrivalDate:'2026-12-20'}).forEach(([key,value])=>form.set(key,value));
+    const response = await onRequest({request:new Request(url,{method:'POST',headers:{Origin:'https://welltroy.example'},body:form}),env});
+    assert.equal(response.status,200);
+    assert.match(messages.at(-1).text,/Delivery postcode: SW1A 1AA/);
+    assert.match(messages.at(-1).text,/Required arrival date: 2026-12-20/);
+   }
+   const count = messages.length;
+   const invalid = await onRequest({request:request({...valid, product:'honeycomb-paper-rolls', arrivalDate:'2026-02-30'}),env});
+   assert.equal(invalid.status,400);
+   assert.equal(messages.length,count);
+   assert.equal((await onRequest({request:request({...valid, product:'honeycomb-paper-rolls'}),env})).status,200);
+   assert.doesNotMatch(messages.at(-1).text,/Delivery postcode|Required arrival date/);
+  });
   await t.test('DNS failure confirms no send without exposing server details',async()=>{
    const count=messages.length;
    mailError=Object.assign(new Error('secret SMTP detail test@example.com local-test'),{code:'EDNS',command:'CONN'});

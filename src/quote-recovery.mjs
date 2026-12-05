@@ -3,7 +3,7 @@ const deliveryStates = {
   EMAIL_SERVICE_UNAVAILABLE: 'Not sent: email service unavailable.',
   DELIVERY_UNCONFIRMED: 'Delivery not confirmed. Contact us before resubmitting to avoid a duplicate.'
 };
-const buyerFields = new Set(['name', 'company', 'email', 'whatsapp', 'product', 'quantity', 'size', 'destination', 'sample', 'message']);
+const buyerFields = new Set(['name', 'company', 'email', 'whatsapp', 'product', 'quantity', 'size', 'destination', 'postalCode', 'arrivalDate', 'sample', 'message']);
 
 export function failedQuoteAttempt(response, result) {
   if (response?.status !== 502 || response.ok !== false || result?.ok !== false
