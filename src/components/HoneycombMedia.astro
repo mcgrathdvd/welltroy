@@ -4,6 +4,8 @@ import gifts from "../assets/honeycomb/wrapped-gifts.jpg";
 import giftColors from "../assets/honeycomb/gift-wrap-colors.jpg";
 import steps from "../assets/honeycomb/wrapping-steps.jpg";
 import dispenser from "../assets/honeycomb/two-roll-dispenser.jpg";
+import christmasKraft from "../assets/honeycomb/christmas-kraft-wrap.png";
+import christmasColors from "../assets/honeycomb/christmas-colored-wrap.png";
 import { getProductVisual } from "../product-images.mjs";
 
 const { variant } = Astro.props;
@@ -23,16 +25,20 @@ const guideViews = [
   { source: steps, crop: [52, 59, 44, 29], alt: "Wrapped items and paper fill arranged inside a box", title: "4. Check the carton", caption: "Pack the wrapped item and check how much it can move." }
 ];
 const dispenserView = { source: dispenser, crop: [4, 26, 90, 47], alt: "Bench dispenser holding a brown honeycomb paper roll and white interleaf", title: "Two-roll dispenser", caption: "Confirm the core fit, interleaf and included accessories in your quote." };
+const christmasViews = [
+  { source: christmasKraft, crop: [0, 0, 100, 100], alt: "Illustration of a kraft honeycomb paper roll and Christmas gift boxes wrapped in the expanded paper", title: "Kraft honeycomb gift wrap", caption: "Wrapping illustration showing the expanded lattice around boxed gifts." },
+  { source: christmasColors, crop: [0, 0, 100, 100], alt: "Illustration of a pink honeycomb-wrapped gift box next to a kraft-wrapped bottle and an expanded pink sheet", title: "Colored honeycomb gift wrap", caption: "Color illustration. Confirm available shades with a physical sample." }
+];
 const photos = {
   guide: [...guideViews, dispenserView],
   colors: colorViews,
-  gifts: [productViews[1], colorViews[0]],
+  gifts: christmasViews,
 }[variant] ?? productViews;
 const views = await Promise.all(photos.map(async ({ source, crop, alt, title, caption }) => {
   const [x, y, width, height] = crop;
   return {
     alt, title, caption, visual: await getProductVisual(source),
-    sizes: `(max-width: 640px) calc(${10000 / width}vw - ${6000 / width}px), ${source.width}px`,
+    sizes: variant === "gifts" ? "(max-width: 640px) calc(100vw - 64px), (max-width: 1200px) calc(50vw - 48px), 560px" : `(max-width: 640px) calc(${10000 / width}vw - ${6000 / width}px), ${source.width}px`,
     frameStyle: `--crop-ratio:${source.width * width} / ${source.height * height}; --image-width:${10000 / width}%; --image-left:${-100 * x / width}%; --image-top:${-100 * y / height}%`
   };
 }));
