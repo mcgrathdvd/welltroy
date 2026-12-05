@@ -1,8 +1,8 @@
 ---
 import expanded from "../assets/honeycomb/expanding-paper.jpg";
-import gifts from "../assets/honeycomb/wrapped-gifts.jpg";
-import giftColors from "../assets/honeycomb/gift-wrap-colors.jpg";
-import steps from "../assets/honeycomb/wrapping-steps.jpg";
+import wrappingExample from "../assets/honeycomb/honeycomb-carton-wrapping.png";
+import colorExamples from "../assets/honeycomb/honeycomb-wrap-color-examples.png";
+import steps from "../assets/honeycomb/honeycomb-bottle-wrap-steps.png";
 import dispenser from "../assets/honeycomb/two-roll-dispenser.jpg";
 import christmasKraft from "../assets/honeycomb/christmas-kraft-wrap.png";
 import christmasColors from "../assets/honeycomb/christmas-colored-wrap.png";
@@ -12,17 +12,17 @@ const { variant } = Astro.props;
 const expandedView = { source: expanded, crop: [37.5, 22, 60, 33], alt: "Hands stretching brown paper to open the honeycomb cells", title: "Expanded honeycomb cells", caption: "Open the cells evenly before wrapping the item." };
 const productViews = [
   expandedView,
-  { source: gifts, crop: [2, 26, 96, 72], alt: "Gift boxes wrapped in expanded kraft honeycomb paper and tied with ribbon", title: "Wrapped gift boxes", caption: "Check how the expanded paper sits around the faces and corners of the box." }
+  { source: wrappingExample, crop: [0, 0, 100, 100], alt: "Illustration of hands folding expanded kraft honeycomb paper over the corner of a box", title: "Wrapping a boxed gift", caption: "Wrapping illustration. Check how the expanded paper covers the faces and corners of your own box." }
 ];
 const colorViews = [
-  { source: giftColors, crop: [3, 19, 94, 79], alt: "Natural kraft and pale pink honeycomb wraps around bottles and gift boxes", title: "Paper colors on wrapped items", caption: "Approve a physical color sample before choosing a repeat order." },
+  { source: colorExamples, crop: [0, 0, 100, 100], alt: "Illustration of packages and open honeycomb paper in kraft brown, black and white", title: "Paper colors on wrapped items", caption: "Color illustration. Confirm the available shade with a physical sample." },
   expandedView
 ];
 const guideViews = [
-  { source: steps, crop: [3, 21, 44, 28.7], alt: "A kraft roll with honeycomb paper drawn out on a table", title: "1. Open the cells", caption: "Draw out a trial length and stretch gently." },
-  { source: steps, crop: [52, 21, 44, 28.7], alt: "Hands wrapping an item in expanded paper", title: "2. Wrap with overlap", caption: "Overlap the edges and check coverage at the ends and corners." },
-  { source: steps, crop: [3, 59, 44, 29], alt: "Hands separating the paper at the end of a wrap", title: "3. Separate the sheet", caption: "Record the amount of unexpanded paper used for the pack." },
-  { source: steps, crop: [52, 59, 44, 29], alt: "Wrapped items and paper fill arranged inside a box", title: "4. Check the carton", caption: "Pack the wrapped item and check how much it can move." }
+  { source: steps, crop: [0, 0, 49.6, 49.4], alt: "Illustration of hands opening the honeycomb cells next to a bottle", title: "1. Open the cells", caption: "Draw out a trial length and stretch gently." },
+  { source: steps, crop: [50.4, 0, 49.6, 49.4], alt: "Illustration of hands rolling the bottle into the expanded sheet", title: "2. Wrap with overlap", caption: "Overlap the edges and check coverage at the ends and corners." },
+  { source: steps, crop: [0, 50.4, 49.6, 49.4], alt: "Illustration of hands checking the overlapping paper on a wrapped bottle", title: "3. Check the overlap", caption: "Check that the layer holds in place. Record how much unexpanded paper the pack used." },
+  { source: steps, crop: [50.4, 50.4, 49.6, 49.4], alt: "Illustration of the wrapped bottle inside a carton with paper fill", title: "4. Check the carton", caption: "Pack the wrapped item and check how much it can move." }
 ];
 const dispenserView = { source: dispenser, crop: [4, 26, 90, 47], alt: "Bench dispenser holding a brown honeycomb paper roll and white interleaf", title: "Two-roll dispenser", caption: "Confirm the core fit, interleaf and included accessories in your quote." };
 const christmasViews = [
@@ -38,12 +38,13 @@ const views = await Promise.all(photos.map(async ({ source, crop, alt, title, ca
   const [x, y, width, height] = crop;
   return {
     alt, title, caption, visual: await getProductVisual(source),
-    sizes: variant === "gifts" ? "(max-width: 640px) calc(100vw - 64px), (max-width: 1200px) calc(50vw - 48px), 560px" : `(max-width: 640px) calc(${10000 / width}vw - ${6000 / width}px), ${source.width}px`,
+    sizes: width === 100 ? "(max-width: 640px) calc(100vw - 64px), (max-width: 1200px) calc(50vw - 48px), 560px" : `(max-width: 640px) calc(${10000 / width}vw - ${6000 / width}px), ${source.width}px`,
     frameStyle: `--crop-ratio:${source.width * width} / ${source.height * height}; --image-width:${10000 / width}%; --image-left:${-100 * x / width}%; --image-top:${-100 * y / height}%`
   };
 }));
 ---
 <div class="honeycomb-media">
+  {variant === 'guide' && <p class="muted">Illustrated bottle wrapping trial</p>}
   <div class="honeycomb-photos">
     {views.map(({ visual, alt, title, caption, frameStyle, sizes }, index) => (
       <figure id={variant === "rolls" && index === 0 ? "wrapping-demo" : undefined} class:list={{ "dispenser-photo": variant === "guide" && index === guideViews.length }}>
