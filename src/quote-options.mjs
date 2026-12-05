@@ -5,8 +5,12 @@ export const assistedChoices = [
   { slug: 'not-sure', name: 'Not sure — help me choose' }
 ];
 
+export function isHoneycombQuote(product) {
+  return ['honeycomb-paper-rolls', 'colored-honeycomb-paper-rolls'].includes(product);
+}
+
 export function honeycombQuoteQuantity(product, rolls) {
-  if (!['honeycomb-paper-rolls', 'colored-honeycomb-paper-rolls'].includes(product) || !/^[1-9][0-9]{0,7}$/.test(rolls ?? '')) return '';
+  if (!isHoneycombQuote(product) || !/^[1-9][0-9]{0,7}$/.test(rolls ?? '')) return '';
   const count = Number(rolls);
   if (count > 10_000_000) return '';
   return count === 1 ? '1 roll' : `${count} rolls`;
@@ -68,7 +72,7 @@ export function selectionGuidance(slug) {
     message: 'Product specifications and printing requirements',
     required: false
   };
-  if (['honeycomb-paper-rolls', 'colored-honeycomb-paper-rolls'].includes(slug)) return {
+  if (isHoneycombQuote(slug)) return {
     help: 'Confirm the roll width, unexpanded length and paper specification for your wrapping trial.',
     sizePlaceholder: 'e.g. 38 cm wide × 50 m unexpanded',
     sizeHelp: 'State the preferred roll width and unexpanded length with units. Confirm availability for that combination.',

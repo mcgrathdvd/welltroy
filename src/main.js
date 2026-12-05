@@ -1,5 +1,5 @@
 import { initializeDocumentRequests } from './document-request.js';
-import { honeycombQuoteQuantity, selectionGuidance } from "./quote-options.mjs";
+import { honeycombQuoteQuantity, isHoneycombQuote, selectionGuidance } from "./quote-options.mjs";
 import { initializeQuoteBrief } from "./quote-brief.js";
 import { initializeAnalytics, track } from "./analytics.js";
 import { confirmedQuote, errorCategory } from "./analytics-core.mjs";
@@ -201,6 +201,7 @@ if (quoteForm) {
     });
   }
   const messageInput = quoteForm.querySelector('[name="message"]');
+  const deliveryDetails = quoteForm.querySelector('[data-honeycomb-delivery]');
   const updateGuidance = () => {
     const guidance = selectionGuidance(productSelect.value);
     quoteForm.querySelector('[data-product-help]').textContent = guidance.help;
@@ -210,8 +211,12 @@ if (quoteForm) {
     quantityInput.placeholder = guidance.quantity;
     messageInput.placeholder = guidance.placeholder;
     messageInput.required = guidance.required;
+    const showDelivery = isHoneycombQuote(productSelect.value);
+    deliveryDetails.hidden = !showDelivery;
+    for (const input of deliveryDetails.querySelectorAll('input')) input.disabled = !showDelivery;
   };
   productSelect.addEventListener('change', updateGuidance);
+  quoteForm.addEventListener('welltroy:brief-applied', updateGuidance);
   updateGuidance();
   const formFields = quoteForm.querySelector('[data-form-fields]');
   const successPanel = quoteForm.querySelector('[data-success]');
@@ -464,6 +469,10 @@ if (quoteForm) {
   });
   quoteForm.querySelector('[data-copy-enquiry]').addEventListener('click', async () => {
     const labels = { name: 'Name', company: 'Company', email: 'Email', whatsapp: 'WhatsApp', product: 'Product', quantity: 'Estimated quantity', size: 'Size / model', destination: 'Destination', sample: 'Sample', message: 'Requirements' };
+    if (isHoneycombQuote(productSelect.value)) {
+      labels.postalCode = 'Delivery postcode';
+      labels.arrivalDate = 'Required arrival date';
+    }
     const lines = Object.entries(labels).map(([key, label]) => {
       const input = quoteForm.elements.namedItem(key);
       const value = key === 'product' ? (productSelect.value ? productSelect.selectedOptions[0].textContent : '') : input.value.trim();
