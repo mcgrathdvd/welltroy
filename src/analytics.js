@@ -1,4 +1,4 @@
-import {createTracker,sanitizeEvent,validMeasurementId,safePath,safeTitle,productSlugs,sourceInfo,readChoice,saveChoice} from './analytics-core.mjs';
+import {createTracker,sanitizeEvent,validMeasurementId,safePath,safeTitle,productSlugs,sourceInfo,readChoice,saveChoice,christmasQuoteProduct} from './analytics-core.mjs';
 import {campaignForVisit,clearCampaign} from './campaigns.mjs';
 import {buyerLinkAction,projectForQuote} from './buyer-actions.mjs';
 import {catalogue} from './ordering.mjs';
@@ -35,7 +35,10 @@ export function initializeAnalytics() {
     const send = (name, params, eventSource = source) => {
       gtag('event',name,{...params,...campaign,entry_source:campaign.campaign_source ? 'campaign' : eventSource.entry_source,page_referrer:eventSource.page_referrer,send_to:id});
     };
-    tracker = createTracker({canSend,getPath:() => location.pathname,getTitle:() => title,send});
+    const sendTracked = createTracker({canSend,getPath:() => location.pathname,getTitle:() => title,send});
+    const christmasProduct = christmasQuoteProduct(location.pathname,new URLSearchParams(location.search));
+    tracker = (name,details) => sendTracked(name, christmasProduct && details?.product_slug === christmasProduct
+      && ['quote_start','quote_submit_success'].includes(name) ? {...details,placement:'christmas-honeycomb'} : details);
     const sendArrivingMailerClick = session => {
       try {
         const raw = session?.getItem(pendingMailerPath);
@@ -129,6 +132,10 @@ export function initializeAnalytics() {
         if (event.defaultPrevented) return;
         try {
           const url = new URL(link.href);
+          if (link.dataset.christmasEntry !== undefined && url.origin === location.origin
+            && url.pathname === '/industries/homeware-gift-honeycomb-wrap/' && url.hash === '#christmas-gift-packaging') {
+            track('christmas_honeycomb_open');
+          }
           const action = buyerLinkAction(link.href, location.origin, location.pathname);
           if (action) {
             const target = (link.target || document.querySelector('base[target]')?.target || '_self').toLowerCase();

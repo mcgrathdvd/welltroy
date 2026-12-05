@@ -117,6 +117,37 @@ test('runtime loads no script with missing ID or on a preview host',async()=>{
   const env=await environment(input);try{assert.equal(env.scripts.length,0);assert.equal(env.settings.hidden,true);}finally{env.restore();}
  }
 });
+test('Christmas entry and quote events respect consent and use fixed placement and product values',async()=>{
+ const gift='/industries/homeware-gift-honeycomb-wrap/';
+ const product='colored-honeycomb-paper-rolls';
+ const quote=`/quote/?product=${product}&enquiry_source=christmas-honeycomb#quote-form`;
+ const origin='https://welltroy.com';
+ const event=(href,dataset)=>({isTrusted:true,button:0,target:{closest:s=>s==='a[href]'?{href:origin+href,dataset}:null}});
+ const recorded = name => window.dataLayer.map(row=>Array.from(row)).filter(row=>row[0]==='event'&&row[1]===name).map(row=>row[2]);
+ let env=await environment({pathname:'/'});
+ try {
+   const link=event(`${gift}#christmas-gift-packaging`,{christmasEntry:''});
+   env.listeners.click(link);await Promise.resolve();assert.equal(env.scripts.length,0);
+   env.accept.listeners.click();env.listeners.click(link);await Promise.resolve();
+   assert.equal(recorded('christmas_honeycomb_open').length,1);
+ } finally {env.restore();}
+ env=await environment({pathname:gift,choice:'granted'});
+ try {
+   env.listeners.click(event(quote,{quotePlacement:'christmas-honeycomb'}));await Promise.resolve();
+   assert.equal(recorded('quote_cta_click')[0].placement,'christmas-honeycomb');
+ } finally {env.restore();}
+ env=await environment({search:quote.slice(7).split('#')[0]+'&postalCode=private'});
+ try {
+   assert.equal(env.mod.track('quote_start',{product_slug:product}),false);
+   env.accept.listeners.click();
+   env.mod.track('quote_start',{product_slug:product});
+   env.mod.track('quote_submit_success',{product_slug:product,arrivalDate:'private'});
+   env.mod.track('quote_submit_success',{product_slug:'poly-mailers'});
+   assert.equal(recorded('quote_start')[0].placement,'christmas-honeycomb');
+   assert.deepEqual(recorded('quote_submit_success').map(e=>e.placement),['christmas-honeycomb',undefined]);
+   assert(!JSON.stringify(recorded('quote_submit_success')).includes('private'));
+ } finally {env.restore();}
+});
 test('runtime waits for explicit acceptance, queues one page view, and never duplicates the script',async()=>{
  const env=await environment();try{
   assert.equal(env.scripts.length,0);assert.equal(env.banner.hidden,false);

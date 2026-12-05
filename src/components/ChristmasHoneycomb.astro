@@ -9,7 +9,7 @@ const anchor = 'christmas-gift-packaging';
   <div class="christmas-entry" data-christmas-wrap>
     <div class="container christmas-entry-inner">
       <p><strong>Christmas Gift Packaging</strong><span>Kraft and colored honeycomb paper rolls in stock.</span></p>
-      <a class="text-link" href={`${giftPage}#${anchor}`}>View Christmas packing options →</a>
+      <a class="text-link" href={`${giftPage}#${anchor}`} data-christmas-entry>View Christmas packing options →</a>
     </div>
   </div>
 ) : (
@@ -22,8 +22,8 @@ const anchor = 'christmas-gift-packaging';
       <HoneycombMedia variant="gifts" />
       <p class="christmas-delivery">For your holiday order, send the roll width, color, number of rolls, destination postcode and required arrival date. We’ll confirm availability for your quantity and estimate delivery before you order.</p>
       <div class="button-row">
-        <a class="button" href="/quote/?product=honeycomb-paper-rolls#quote-form" data-quote-placement="industry-plan">Check Kraft Roll Availability</a>
-        <a class="button button-secondary" href="/quote/?product=colored-honeycomb-paper-rolls#quote-form" data-quote-placement="industry-plan">Check Colored Roll Availability</a>
+        <a class="button" href="/quote/?product=honeycomb-paper-rolls&amp;enquiry_source=christmas-honeycomb#quote-form" data-quote-placement="christmas-honeycomb">Check Kraft Roll Availability</a>
+        <a class="button button-secondary" href="/quote/?product=colored-honeycomb-paper-rolls&amp;enquiry_source=christmas-honeycomb#quote-form" data-quote-placement="christmas-honeycomb">Check Colored Roll Availability</a>
         <a class="text-link" href="/guides/honeycomb-paper-wrap-bottles-gifts/#usage-calculator">Estimate rolls ↓</a>
       </div>
     </div>
