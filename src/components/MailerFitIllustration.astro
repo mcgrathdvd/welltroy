@@ -1,0 +1,15 @@
+---
+import { getProductVisual } from '../product-images.mjs';
+
+const { source, alt } = Astro.props;
+const visual = await getProductVisual(source);
+---
+<figure class="fit-illustration">
+  <img src={visual.image} srcset={visual.imageSrcSet} sizes="(max-width: 760px) calc(100vw - 64px), 740px" alt={alt} width={visual.imageWidth} height={visual.imageHeight} loading="lazy" decoding="async" />
+  <figcaption><slot /></figcaption>
+</figure>
+<style>
+  .fit-illustration { margin: 24px 0; padding: 12px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+  img { display: block; width: 100%; height: auto; border-radius: 9px; }
+  figcaption { padding: 10px 4px 4px; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+</style>
