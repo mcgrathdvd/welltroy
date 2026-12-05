@@ -4,6 +4,7 @@ import { isCoreOrderProduct } from "../../core-order-policy.mjs";
 import ProductCard from "../../components/ProductCard.astro";
 import ProductGallery from "../../components/ProductGallery.astro";
 import HoneycombMedia from "../../components/HoneycombMedia.astro";
+import ChristmasHoneycomb from "../../components/ChristmasHoneycomb.astro";
 import honeycombPhoto from "../../assets/honeycomb/roll-colors.jpg";
 import OrderSummary from "../../components/OrderSummary.astro";
 import PolyMailerPrinting from "../../components/PolyMailerPrinting.astro";
@@ -274,6 +275,7 @@ const imageNote = honeycombVariant === "colors" ? "Photographed color examples. 
       <div class="container">
         <div class="guide-callout" id="roll-ordering" style="scroll-margin-top: 110px">
           <h2>Check Roll Availability &amp; Delivery</h2>
+          <ChristmasHoneycomb stockNote />
           <p>Orders start at one complete roll. Send your preferred width, unexpanded roll length, color, number of rolls, destination postcode and required arrival date. We’ll confirm what can ship in your chosen specification and estimate delivery.</p>
           <div class="button-row">
             <a class="button" href={`/quote/?product=${product.slug}#quote-form`} data-quote-placement="product-details">Check Availability &amp; Lead Time</a>
