@@ -1,11 +1,13 @@
 ---
 import HoneycombMedia from './HoneycombMedia.astro';
 
-const { compact = false } = Astro.props;
+const { compact = false, stockNote = false } = Astro.props;
 const giftPage = '/industries/homeware-gift-honeycomb-wrap/';
 const anchor = 'christmas-gift-packaging';
 ---
-{compact ? (
+{stockNote ? (
+  <p data-christmas-wrap><strong>Christmas stock:</strong> This roll range is in stock. Use the enquiry below to check your preferred size, quantity and estimated arrival.</p>
+) : compact ? (
   <div class="christmas-entry" data-christmas-wrap>
     <div class="container christmas-entry-inner">
       <p><strong>Christmas Gift Packaging</strong><span>Kraft and colored honeycomb paper rolls in stock.</span></p>
