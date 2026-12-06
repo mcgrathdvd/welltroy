@@ -1,4 +1,4 @@
-import { comparePackedSizes, comparisonMeasurements, convertMeasurement, dimensionText } from './packed-size.mjs';
+import { comparePackedSizes, comparisonMeasurements, convertMeasurement, dimensionText, packedSizeExamples } from './packed-size.mjs';
 import { track } from './analytics.js';
 
 export function initializePackedSize(root, { product, catalogue, saved, choose }) {
@@ -74,11 +74,15 @@ export function initializePackedSize(root, { product, catalogue, saved, choose }
     if (compare(values()) && event.isTrusted) track('size_comparison', { product_slug: product });
   });
   panel.querySelector('[data-size-help]').addEventListener('click', event => select(null, event));
-  const restored = comparisonMeasurements(saved);
+  const exampleId = new URLSearchParams(location.search).get('size_example');
+  const example = location.hash === '#size-comparison' && Object.hasOwn(packedSizeExamples, exampleId)
+    && packedSizeExamples[exampleId].product === product ? packedSizeExamples[exampleId] : null;
+  const restored = comparisonMeasurements(example || saved);
   if (restored) {
     for (const [key, value] of Object.entries(restored)) field(key).value = value;
     previousUnit = restored.unit;
     compare(restored);
+    if (example) status.textContent = `Example measurements loaded. Edit them for your own shipment. ${status.textContent}`;
   }
   root.addEventListener('welltroy:brief-cleared', () => {
     form.reset(); previousUnit = 'cm'; bounds(); invalidate(); status.textContent = '';
