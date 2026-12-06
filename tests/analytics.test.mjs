@@ -306,6 +306,11 @@ test('mailer path clicks require an approved source and exact destination sectio
   assert.equal(buyerLinkAction('/products/poly-bubble-mailers/#specification-checks', origin, '/guides/choose-a-mailer/'), null);
   assert.equal(buyerLinkAction('https://other.invalid/products/poly-bubble-mailers/#specification-checks', origin, '/products/'), null);
   assert.equal(sanitizeEvent(action.name, action.details, '/quote/'), null);
+  const clothing = '/guides/mailer-size-for-clothing/';
+  const sizeTool = buyerLinkAction('/products/poly-mailers/#size-comparison', origin, clothing);
+  assert.deepEqual(sizeTool, {name:'mailer_path_click', details:{product_slug:'poly-mailers'}});
+  assert.equal(sanitizeEvent(sizeTool.name, sizeTool.details, clothing).destination_section, 'size-comparison');
+  assert.equal(buyerLinkAction('/products/poly-mailers/#quote-brief', origin, clothing), null);
 });
 
 test('same-tab brief links send once from the destination with the original attribution',async()=>{

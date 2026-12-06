@@ -35,6 +35,9 @@ const mailerPaths = new Map([
     ['poly-bubble-mailers', 'quote-brief'],
     ['metallic-bubble-mailers', 'quote-brief']
   ])],
+  ['/guides/mailer-size-for-clothing/', new Map([
+    ['poly-mailers', 'size-comparison']
+  ])],
   ['/industries/beauty-holographic-bubble-mailers/', new Map([
     ['metallic-bubble-mailers', 'quote-brief']
   ])]
