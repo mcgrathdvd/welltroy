@@ -5,7 +5,7 @@ import garmentFit from "../../assets/guides/poly-mailer-garment-fit.png";
 import { site, catalogueProducts } from "../../data.mjs";
 import { polyMailerThicknessOptions } from "../../product-data.mjs";
 import { approximateInches } from "../../mailer-options.mjs";
-import { comparePackedSizes } from "../../packed-size.mjs";
+import { comparePackedSizes, packedSizeExamples } from "../../packed-size.mjs";
 import { getProductVisual } from "../../product-images.mjs";
 import packingSource from "../../assets/new-products/poly-mailers-apparel-packing.jpg";
 const packing = await getProductVisual(packingSource);
@@ -18,8 +18,9 @@ const modelChecks = {
 };
 const catalogue = catalogueProducts.find(product => product.slug === "poly-mailers").sizes;
 const exampleModels = catalogue.filter(([model]) => model in modelChecks);
-const packedGarment = { unit: "cm", width: 24, length: 30, thickness: 4 };
-const sizingScenarios = [0, 1].map(allowance => ({ allowance, ...comparePackedSizes("poly-mailers", catalogue, { ...packedGarment, allowance }) }));
+const sizingScenarios = ['folded-garment-0', 'folded-garment-1'].map(exampleId => ({
+  exampleId, ...comparePackedSizes("poly-mailers", catalogue, packedSizeExamples[exampleId])
+}));
 const schema = { "@context": "https://schema.org", "@type": "Article", headline: title, author: { "@id": `${site.origin}/#organization` }, publisher: { "@id": `${site.origin}/#organization` }, mainEntityOfPage: `${site.origin}${path}`, image: new URL(packing.imageFull, site.origin).toString(), datePublished: "2026-10-20", dateModified: "2026-12-06", inLanguage: "en" };
 const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: site.origin }, { "@type": "ListItem", position: 2, name: "Buying Guides", item: `${site.origin}/guides/` }, { "@type": "ListItem", position: 3, name: "Clothing mailer size", item: `${site.origin}${path}` }] };
 ---
@@ -49,7 +50,7 @@ const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList
     <p>This is an illustrative packed item, not a verified Welltroy order. The 2025 catalogue lists the following <a href="/products/poly-mailers/">Poly Mailers</a> dimensions as outer width × length + flap:</p>
     <p>The example pack is approximately <strong>9.45 × 11.81 × 1.57 inches</strong> (width × length × thickness). The bag's flap below is separate from its body length.</p>
     <p>The size tool adds all 4 cm of packed thickness to both the width and body length. Try two values for extra handling room to see how the first sample changes:</p>
-    <ul>{sizingScenarios.map(({ allowance, reference, candidates }) => <li><strong>{allowance} cm extra allowance</strong> gives a starting outer body size of <strong>{reference.width} × {reference.length} cm</strong>. Compare <strong>{candidates[0].model}</strong> first.</li>)}</ul>
+    <ul>{sizingScenarios.map(({ exampleId, input, reference, candidates }) => <li><strong>{input.allowance} cm extra allowance</strong> gives a starting outer body size of <strong>{reference.width} × {reference.length} cm</strong>. Compare <strong>{candidates[0].model}</strong> first. <a class="text-link" href={`/products/poly-mailers/?size_example=${exampleId}#size-comparison`}>Open the {input.allowance} cm example →</a></li>)}</ul>
     <p class="table-scroll-hint">Swipe or scroll the table to compare cm, inches and sample enquiry links.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Poly mailer catalogue size comparison for clothing"><table><caption class="sr-only">Catalogue outer sizes for three candidates, not verified garment fits</caption><thead><tr><th scope="col">Model / enquiry</th><th scope="col">Catalogue outer size (cm)</th><th scope="col">Approx. outer size (inches)</th><th scope="col">What the example suggests</th></tr></thead><tbody>{exampleModels.map(([model, size]) => <tr><th scope="row"><a class="text-link" data-quote-placement="content" href={'/quote/?product=poly-mailers&size='+encodeURIComponent(model+' — '+size)+'#quote-form'}>Ask about {model} →</a></th><td>{size}</td><td>{approximateInches(size)}</td><td>{modelChecks[model]}</td></tr>)}</tbody></table></div>
     <p>The “+ 5 cm” is the listed flap, not extra usable body length. These outer figures alone cannot establish fit, and no model above is a guaranteed recommendation. Ask us to confirm inner dimensions, tolerance, closure position, material and availability for the size you intend to order.</p>

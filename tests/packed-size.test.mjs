@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { comparePackedSizes, comparisonMeasurements, parseOuterSize, convertMeasurement, packedDimensionsText } from '../src/packed-size.mjs';
+import { comparePackedSizes, comparisonMeasurements, parseOuterSize, convertMeasurement, packedDimensionsText, packedSizeExamples } from '../src/packed-size.mjs';
 import { products } from '../src/product-data.mjs';
 import { normalizeBrief, briefText, briefQuoteFields, saveBrief, readBrief } from '../src/quote-brief.mjs';
 import { sanitizeEvent, createTracker } from '../src/analytics-core.mjs';
@@ -8,6 +8,13 @@ import { initializePackedSize } from '../src/packed-size.js';
 const catalogue = Object.fromEntries(products.map(p => [p.slug, p.sizes]));
 const measurement = { unit: 'cm', width: 24, length: 30, thickness: 4, allowance: 2 };
 const ids = result => result.candidates.map(c => c.model);
+
+test('the three guide examples return the same first models as the product size tool', () => {
+  const result = Object.values(packedSizeExamples).map(example =>
+    comparePackedSizes(example.product, catalogue[example.product], example).candidates[0].model
+  );
+  assert.deepEqual(result, ['P04', 'P05', 'BM08']);
+});
 
 test('length input works with the native controls-collection length property and deep links open the tool', () => {
   const originalWindow = globalThis.window, originalLocation = globalThis.location;

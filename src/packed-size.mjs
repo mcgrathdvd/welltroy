@@ -1,4 +1,9 @@
 export const comparisonProducts = ['poly-mailers', 'poly-bubble-mailers', 'zipper-bags'];
+export const packedSizeExamples = {
+  'folded-garment-0': { product: 'poly-mailers', unit: 'cm', width: 24, length: 30, thickness: 4, allowance: 0 },
+  'folded-garment-1': { product: 'poly-mailers', unit: 'cm', width: 24, length: 30, thickness: 4, allowance: 1 },
+  'boxed-accessory': { product: 'poly-bubble-mailers', unit: 'cm', width: 20, length: 25, thickness: 3, allowance: 2 }
+};
 const factor = unit => unit === 'in' ? 2.54 : 1;
 const epsilon = 1e-8;
 const number = value => {
