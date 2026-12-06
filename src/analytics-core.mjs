@@ -1,5 +1,6 @@
 import {catalogueModels} from './catalogue-models.mjs';
 import {customerProjects,buyerResources,mailerPathSection} from './buyer-actions.mjs';
+import {packedSizeExamples} from './packed-size.mjs';
 import {googleSearchDomains} from './google-search-domains.mjs';
 import {quoteReceiptPath} from './quote-receipt.mjs';
 import {verificationFailures} from './quote-verification-metrics.mjs';
@@ -36,7 +37,7 @@ const fixedPaths = new Set(['/', '/products/','/quote/',quoteReceiptPath,'/indus
 const names = new Set(['page_view','view_product','quote_start','quote_submit_success',
   'quote_verification_passed','quote_verification_failed','quote_verification_expired',
   'quote_submit_error','whatsapp_click','email_click','quote_cta_click','select_size','download_catalogue','sample_interest',
-  'customer_project_open','buyer_resource_download','mailer_path_click','quote_brief_start','quote_brief_continue','size_comparison','christmas_honeycomb_open']);
+  'customer_project_open','buyer_resource_download','mailer_path_click','quote_brief_start','quote_brief_continue','size_comparison','size_example_open','christmas_honeycomb_open']);
 const christmasPath = '/industries/homeware-gift-honeycomb-wrap/';
 const christmasSource = 'christmas-honeycomb';
 const christmasProducts = new Set(['honeycomb-paper-rolls', 'colored-honeycomb-paper-rolls']);
@@ -148,6 +149,14 @@ export function sanitizeEvent(name, details, path, title) {
   if (name === 'size_comparison') {
     if (!['poly-mailers','poly-bubble-mailers','zipper-bags'].includes(details?.product_slug)) return null;
     result.product_slug = details.product_slug;
+  }
+  if (name === 'size_example_open') {
+    const exampleId = details?.example_id;
+    if (typeof exampleId !== 'string' || !Object.hasOwn(packedSizeExamples, exampleId)) return null;
+    const { product } = packedSizeExamples[exampleId];
+    if (cleanPath !== `/products/${product}/` || details?.product_slug !== product) return null;
+    result.product_slug = product;
+    result.example_id = exampleId;
   }
   if (name === 'select_size') {
     if (!productSlugs.has(details?.product_slug) || !catalogueModels[details?.product_slug]?.includes(details?.model)) return null;
