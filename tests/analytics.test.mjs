@@ -117,6 +117,22 @@ test('runtime loads no script with missing ID or on a preview host',async()=>{
   const env=await environment(input);try{assert.equal(env.scripts.length,0);assert.equal(env.settings.hidden,true);}finally{env.restore();}
  }
 });
+test('a catalogue example open is consent-gated, separate from comparison and sent once per page load',async()=>{
+ const env=await environment({pathname:'/products/poly-bubble-mailers/',search:'?size_example=boxed-accessory&width=private',hash:'#size-comparison'});
+ try {
+   assert.equal(env.scripts.length,0);
+   env.accept.listeners.click();
+   env.accept.listeners.click();
+   const events=window.dataLayer.map(row=>Array.from(row)).filter(row=>row[0]==='event');
+   const examples=events.filter(row=>row[1]==='size_example_open');
+   assert.equal(examples.length,1);
+   assert.equal(examples[0][2].example_id,'boxed-accessory');
+   assert.equal(examples[0][2].page_location,'https://welltroy.com/products/poly-bubble-mailers/');
+   assert.equal(events.some(row=>row[1]==='size_comparison'),false);
+   assert(!JSON.stringify(examples).includes('private'));
+   assert.equal(env.mod.track('size_example_open',{example_id:'folded-garment-0',product_slug:'poly-bubble-mailers'}),false);
+ } finally {env.restore();}
+});
 test('Christmas entry and quote events respect consent and use fixed placement and product values',async()=>{
  const gift='/industries/homeware-gift-honeycomb-wrap/';
  const product='colored-honeycomb-paper-rolls';

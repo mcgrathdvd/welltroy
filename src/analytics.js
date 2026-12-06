@@ -2,6 +2,7 @@ import {createTracker,sanitizeEvent,validMeasurementId,safePath,safeTitle,produc
 import {campaignForVisit,clearCampaign} from './campaigns.mjs';
 import {buyerLinkAction,projectForQuote} from './buyer-actions.mjs';
 import {catalogue} from './ordering.mjs';
+import {packedSizeExampleId} from './packed-size.mjs';
 
 let tracker = () => false;
 let initialized = false;
@@ -63,6 +64,8 @@ export function initializeAnalytics() {
       track('page_view');
       const slug = location.pathname.match(/^\/products\/([^/]+)\/$/)?.[1];
       if (productSlugs.has(slug)) track('view_product',{product_slug:slug});
+      const exampleId = packedSizeExampleId(slug,location.search,location.hash);
+      if (exampleId) track('size_example_open',{product_slug:slug,example_id:exampleId});
     };
     const load = () => {
       if (loaded) { view(); return; }

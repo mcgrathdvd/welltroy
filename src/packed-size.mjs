@@ -4,6 +4,12 @@ export const packedSizeExamples = {
   'folded-garment-1': { product: 'poly-mailers', unit: 'cm', width: 24, length: 30, thickness: 4, allowance: 1 },
   'boxed-accessory': { product: 'poly-bubble-mailers', unit: 'cm', width: 20, length: 25, thickness: 3, allowance: 2 }
 };
+
+export function packedSizeExampleId(product, search, hash) {
+  const id = new URLSearchParams(search).get('size_example');
+  return hash === '#size-comparison' && Object.hasOwn(packedSizeExamples, id)
+    && packedSizeExamples[id].product === product ? id : null;
+}
 const factor = unit => unit === 'in' ? 2.54 : 1;
 const epsilon = 1e-8;
 const number = value => {
