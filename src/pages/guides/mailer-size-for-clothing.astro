@@ -5,22 +5,26 @@ import garmentFit from "../../assets/guides/poly-mailer-garment-fit.png";
 import { site, catalogueProducts } from "../../data.mjs";
 import { polyMailerThicknessOptions } from "../../product-data.mjs";
 import { approximateInches } from "../../mailer-options.mjs";
+import { comparePackedSizes } from "../../packed-size.mjs";
 import { getProductVisual } from "../../product-images.mjs";
 import packingSource from "../../assets/new-products/poly-mailers-apparel-packing.jpg";
 const packing = await getProductVisual(packingSource);
 const path = "/guides/mailer-size-for-clothing/";
 const title = "How to Choose the Right Mailer Size for Clothing";
 const modelChecks = {
-  P03: "Nearly no nominal width or length allowance before 4 cm thickness and seams; do not assume it fits.",
-  P04: "A candidate to check for usable inner space, flap closure and actual packed fit.",
-  P05: "A larger candidate if P04 leaves too little working room; check whether extra space suits your packing process."
+  P03: "Falls below the starting width and body length, even with zero extra allowance.",
+  P04: "First sample to check with zero extra allowance. Its listed outer width is right at the starting width.",
+  P05: "First sample to check with 1 cm extra allowance. Compare it with P04 if the smaller sample is tight."
 };
-const exampleModels = catalogueProducts.find(product => product.slug === "poly-mailers").sizes.filter(([model]) => model in modelChecks);
-const schema = { "@context": "https://schema.org", "@type": "Article", headline: title, author: { "@id": `${site.origin}/#organization` }, publisher: { "@id": `${site.origin}/#organization` }, mainEntityOfPage: `${site.origin}${path}`, image: new URL(packing.imageFull, site.origin).toString(), datePublished: "2026-10-20", dateModified: "2026-12-05", inLanguage: "en" };
+const catalogue = catalogueProducts.find(product => product.slug === "poly-mailers").sizes;
+const exampleModels = catalogue.filter(([model]) => model in modelChecks);
+const packedGarment = { unit: "cm", width: 24, length: 30, thickness: 4 };
+const sizingScenarios = [0, 1].map(allowance => ({ allowance, ...comparePackedSizes("poly-mailers", catalogue, { ...packedGarment, allowance }) }));
+const schema = { "@context": "https://schema.org", "@type": "Article", headline: title, author: { "@id": `${site.origin}/#organization` }, publisher: { "@id": `${site.origin}/#organization` }, mainEntityOfPage: `${site.origin}${path}`, image: new URL(packing.imageFull, site.origin).toString(), datePublished: "2026-10-20", dateModified: "2026-12-06", inLanguage: "en" };
 const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: site.origin }, { "@type": "ListItem", position: 2, name: "Buying Guides", item: `${site.origin}/guides/` }, { "@type": "ListItem", position: 3, name: "Clothing mailer size", item: `${site.origin}${path}` }] };
 ---
 <Layout title={`${title} | Welltroy`} description="Choose a poly mailer for a sweatshirt or clothing order. Measure the complete pack, compare P03-P05 outer sizes in cm and inches, and request fit-check samples." quoteProduct="poly-mailers" contactContext="Clothing mailer fit check" canonicalPath={path} schemas={[schema, breadcrumbs]} ogImage={packing.imageFull} ogImageAlt="Folded clothing being packed into a printed pink poly mailer">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Buying Guides</a> / Clothing mailer size</div><p class="eyebrow">Clothing packaging guide</p><h1>{title}</h1><p class="lead">Fold and pack the garment as it will ship, then measure packed width, length and thickness. Compare those measurements with candidate mailers, allowing space for insertion and closure. Confirm usable inner dimensions and test a sample before ordering: the catalogue lists outer dimensions.</p><p class="muted">By Welltroy · Updated <time datetime="2026-12-05">5 December 2026</time></p><nav class="anchor-links" aria-label="In this guide"><a href="#sweatshirt">Sweatshirt sizing</a><a href="#measure">Measure</a><a href="#packing-reference">Packing reference</a><a href="#measurement-record">Record measurements</a><a href="#models">Compare models</a><a href="#film-thickness">Thickness units</a><a href="#film-thickness-check">Check film thickness</a><a href="#test">Test the fit</a><a href="#quote">Send a brief</a></nav></div></section>
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Buying Guides</a> / Clothing mailer size</div><p class="eyebrow">Clothing packaging guide</p><h1>{title}</h1><p class="lead">Fold and pack the garment as it will ship, then measure packed width, length and thickness. Compare those measurements with candidate mailers, allowing space for insertion and closure. Confirm usable inner dimensions and test a sample before ordering: the catalogue lists outer dimensions.</p><p class="muted">By Welltroy · Updated <time datetime="2026-12-06">6 December 2026</time></p><nav class="anchor-links" aria-label="In this guide"><a href="#sweatshirt">Sweatshirt sizing</a><a href="#measure">Measure</a><a href="#packing-reference">Packing reference</a><a href="#measurement-record">Record measurements</a><a href="#models">Compare models</a><a href="#film-thickness">Thickness units</a><a href="#film-thickness-check">Check film thickness</a><a href="#test">Test the fit</a><a href="#quote">Send a brief</a></nav></div></section>
   <section class="section"><div class="container article-layout"><article class="article-main">
     <h2 id="sweatshirt">What Size Poly Mailer Do I Need for a Sweatshirt?</h2>
     <p><strong>Choose from the sweatshirt's packed width, length and thickness, including the hood, inner bag and inserts.</strong> There is no single mailer size for every sweatshirt or hoodie: the garment's size, fabric, fold and number of items change the fit. A clothing size label such as S, M or L does not establish the shipping-pack dimensions.</p>
@@ -44,6 +48,8 @@ const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList
     <h2 id="models">Catalogue Example: 24 × 30 × 4 cm Packed Garment</h2>
     <p>This is an illustrative packed item, not a verified Welltroy order. The 2025 catalogue lists the following <a href="/products/poly-mailers/">Poly Mailers</a> dimensions as outer width × length + flap:</p>
     <p>The example pack is approximately <strong>9.45 × 11.81 × 1.57 inches</strong> (width × length × thickness). The bag's flap below is separate from its body length.</p>
+    <p>The size tool adds all 4 cm of packed thickness to both the width and body length. Try two values for extra handling room to see how the first sample changes:</p>
+    <ul>{sizingScenarios.map(({ allowance, reference, candidates }) => <li><strong>{allowance} cm extra allowance</strong> gives a starting outer body size of <strong>{reference.width} × {reference.length} cm</strong>. Compare <strong>{candidates[0].model}</strong> first.</li>)}</ul>
     <p class="table-scroll-hint">Swipe or scroll the table to compare cm, inches and sample enquiry links.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Poly mailer catalogue size comparison for clothing"><table><caption class="sr-only">Catalogue outer sizes for three candidates, not verified garment fits</caption><thead><tr><th scope="col">Model / enquiry</th><th scope="col">Catalogue outer size (cm)</th><th scope="col">Approx. outer size (inches)</th><th scope="col">What the example suggests</th></tr></thead><tbody>{exampleModels.map(([model, size]) => <tr><th scope="row"><a class="text-link" data-quote-placement="content" href={'/quote/?product=poly-mailers&size='+encodeURIComponent(model+' — '+size)+'#quote-form'}>Ask about {model} →</a></th><td>{size}</td><td>{approximateInches(size)}</td><td>{modelChecks[model]}</td></tr>)}</tbody></table></div>
     <p>The “+ 5 cm” is the listed flap, not extra usable body length. These outer figures alone cannot establish fit, and no model above is a guaranteed recommendation. Ask us to confirm inner dimensions, tolerance, closure position, material and availability for the size you intend to order.</p>
