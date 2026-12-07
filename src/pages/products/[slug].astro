@@ -182,8 +182,8 @@ const coreRelated = {
 const related = coreRelated[product.slug]?.map(slug => products.find(item => item.slug === slug)) || products.filter((item) => item.group === product.group && item.slug !== product.slug).sort((a, b) => Number(b.slug === product.parentSlug) - Number(a.slug === product.parentSlug)).slice(0, 3);
 const productUrl = `${site.origin}/products/${product.slug}/`;
 const productImage = new URL(visual.imageFull, site.origin).toString();
-// The two core ranges are quoted per configuration and have no public offer.
-const productSchema = isCoreMailerLanding ? {
+// Custom Printed Poly Mailers has no public offer or qualifying product reviews.
+const productSchema = product.slug === "poly-bubble-mailers" ? {
   "@context": "https://schema.org",
   "@type": "Product",
   "@id": `${productUrl}#product`,
@@ -192,7 +192,7 @@ const productSchema = isCoreMailerLanding ? {
   description: product.intro,
   image: productImage,
   category: product.group,
-  material: product.slug === "poly-mailers" ? "PE film" : "LDPE exterior with bubble cushioning",
+  material: "LDPE exterior with bubble cushioning",
   mainEntityOfPage: { "@id": `${productUrl}#webpage` }
 } : undefined;
 const pageSchema = {
