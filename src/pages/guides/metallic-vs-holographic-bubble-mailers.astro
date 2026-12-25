@@ -5,7 +5,8 @@ import BubbleMailerGuideImages from '../../components/BubbleMailerGuideImages.as
 import BubbleMailerMeasurements from '../../components/BubbleMailerMeasurements.astro';
 const path = '/guides/metallic-vs-holographic-bubble-mailers/';
 const title = 'Metallic vs Holographic Bubble Mailers';
-const description = 'Compare metallic, holographic and matte bubble mailer appearance. Check usable inner sizes, reference samples, logo printing and itemized delivery quotes.';
+const searchTitle = `${title}: Finishes & Samples`;
+const description = 'Compare reflective metallic and angle-shifting holographic finishes, check logo and label readability, and request samples of both from Welltroy.';
 const article = {
   '@context': 'https://schema.org', '@type': 'Article',
   '@id': `${site.origin}${path}#article`, headline: title, description,
@@ -31,7 +32,7 @@ const checks = [
   ['Sample and destination', 'State the sample checks, destination and required arrival date; confirm sample delivery and bulk shipping separately.']
 ];
 ---
-<Layout title={`${title} | Welltroy`} description={description} quoteProduct="metallic-bubble-mailers" contactContext="Metallic or holographic bubble mailer finish brief" canonicalPath={path} schemas={[article,breadcrumbs]}>
+<Layout title={searchTitle} description={description} quoteProduct="metallic-bubble-mailers" contactContext="Metallic or holographic bubble mailer finish brief" canonicalPath={path} schemas={[article,breadcrumbs]}>
   <section class="page-hero bubble-guide-hero"><div class="container">
     <div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Buying Guides</a> / Metallic &amp; holographic finishes</div>
     <p class="eyebrow">Choose the finish before approving the sample</p><h1>{title}</h1>
@@ -42,7 +43,7 @@ const checks = [
   </div></section>
   <section class="section"><div class="container article-layout"><article class="article-main">
     <h2 id="compare">Are Metallic and Holographic Courier Mailers the Same?</h2>
-    <p>The terms describe surface appearance and may overlap. Ask what the supplied bag actually looks like under changing light, rather than treating the product name as a complete specification. A finish description also does not establish the material layers or the protection provided by the finished pack.</p>
+    <p>A metallic finish gives the bubble mailer a reflective surface. A holographic finish can show a changing color or pattern as you tilt the bag. The terms can overlap, so compare physical samples under the same light. For a custom order, check your printed logo and courier label on the filled samples before approving the finish.</p>
     <p class="table-scroll-hint">Swipe the table horizontally to compare both finish briefs.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Metallic and holographic mailer finish comparison"><table>
       <caption class="sr-only">What to confirm when comparing metallic and holographic bubble mailer finishes</caption>
