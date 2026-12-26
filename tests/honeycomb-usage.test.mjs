@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateHoneycombUsage as plan } from '../src/honeycomb-usage.mjs';
+import { calculateHoneycombUsage as plan, estimatePaperCost } from '../src/honeycomb-usage.mjs';
 import { honeycombQuoteQuantity, selectionGuidance } from '../src/quote-options.mjs';
 
 const inputs = { rollMetres: 50, drawCentimetres: 80, allowancePercent: 0, packs: 125 };
@@ -59,5 +59,14 @@ test('plans enough capacity with the minimum whole-roll count across 450 scenari
     assert.ok(result.rollsNeeded*result.packsPerRoll>=packs);
     assert.ok((result.rollsNeeded-1)*result.packsPerRoll<packs);
     assert.ok(result.packsPerRoll*result.allowedDrawCentimetres<=length*100+1e-8);
+  }
+});
+
+test('paper costs use complete roll yield and charge for whole rolls', () => {
+  const order = plan({ ...inputs, allowancePercent: 10, packs: 120 });
+  assert.deepEqual(estimatePaperCost(order, ' 28.00 '), { perPack: 0.5, purchaseTotal: 84 });
+  assert.equal(estimatePaperCost(order, '  '), null);
+  for (const price of ['-1','0','1,000','1e3','Infinity','0.00001','100000000']) {
+    assert.throws(() => estimatePaperCost(order, price), RangeError);
   }
 });

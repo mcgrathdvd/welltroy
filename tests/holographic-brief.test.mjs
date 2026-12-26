@@ -1,3 +1,4 @@
+import {packedSizeExamples, packedSizeExampleId, packedDimensionsText, comparePackedSizes} from '../src/packed-size.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {normalizeBrief, briefQuoteFields, saveBrief, readBrief} from '../src/quote-brief.mjs';
@@ -29,4 +30,18 @@ test('finish references are bounded and do not enter analytics',()=>{
  const payload=sanitizeEvent('quote_brief_continue',{product_slug:base.product,finish:base.finish,finishReference:base.finishReference},'/products/metallic-bubble-mailers/');
  assert.equal(payload.product_slug,base.product);assert.equal(payload.finishReference,undefined);assert.equal(payload.finish,undefined);
  assert.ok(briefQuoteFields({...base,finishReference:'x'.repeat(300),notes:'n'.repeat(900)},catalogue).message.length<=5000);
+});
+
+test('boxed example carries MB06 and holographic finish into the same quote', () => {
+  const id = packedSizeExampleId(base.product, '?size_example=boxed-jewelry', '#size-comparison');
+  const example = packedSizeExamples[id];
+  const result = comparePackedSizes(base.product, catalogue[base.product], example);
+  assert.equal(result.compared, 9);
+  assert.deepEqual(result.reference, {width:20, length:26});
+  assert.equal(result.candidates[0].model, 'MB06');
+  const fields = briefQuoteFields({...base, packedSize:packedDimensionsText(example),
+    comparison:{...example, model:'MB06'}}, catalogue);
+  assert.match(fields.message, /Outer-size comparison: MB06/);
+  assert.match(fields.message, /Holographic finish/);
+  assert.equal(packedSizeExampleId('poly-bubble-mailers', '?size_example=boxed-jewelry', '#size-comparison'), null);
 });

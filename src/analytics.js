@@ -1,3 +1,4 @@
+import {aiEntry,clearAiEntry} from './ai-entry.mjs';
 import {createTracker,sanitizeEvent,validMeasurementId,safePath,safeTitle,productSlugs,sourceInfo,readChoice,saveChoice,christmasQuoteProduct} from './analytics-core.mjs';
 import {campaignForVisit,clearCampaign} from './campaigns.mjs';
 import {buyerLinkAction,projectForQuote} from './buyer-actions.mjs';
@@ -32,9 +33,10 @@ export function initializeAnalytics() {
     const source = sourceInfo(document.referrer,location.origin);
     const title = safeTitle(config.dataset.pageTitle);
     let campaign = {};
+    let ai = {};
     const canSend = () => choice === 'granted' && loaded;
     const send = (name, params, eventSource = source) => {
-      gtag('event',name,{...params,...campaign,entry_source:campaign.campaign_source ? 'campaign' : eventSource.entry_source,page_referrer:eventSource.page_referrer,send_to:id});
+      gtag('event',name,{...params,...campaign,...ai,entry_source:campaign.campaign_source ? 'campaign' : eventSource.entry_source,page_referrer:eventSource.page_referrer,send_to:id});
     };
     const sendTracked = createTracker({canSend,getPath:() => location.pathname,getTitle:() => title,send});
     const christmasProduct = christmasQuoteProduct(location.pathname,new URLSearchParams(location.search));
@@ -72,6 +74,7 @@ export function initializeAnalytics() {
       let session;
       try { session = window.sessionStorage; } catch { session = null; }
       campaign = campaignForVisit(location.search || '',session,{referrer:document.referrer,origin:location.origin});
+      ai = aiEntry(source,location.search || '',session,campaign);
       window.dataLayer = window.dataLayer || [];
       gtag = function () { window.dataLayer.push(arguments); };
       gtag('consent','default',allDenied);
@@ -110,7 +113,8 @@ export function initializeAnalytics() {
         window[`ga-disable-${id}`] = true;
         window.dataLayer = [];
         campaign = {};
-        try { clearCampaign(window.sessionStorage); } catch { /* optional storage */ }
+        ai = {};
+        try { clearAiEntry(window.sessionStorage); clearCampaign(window.sessionStorage); } catch { /* optional storage */ }
         clearCookies();
         // A loaded third-party script cannot be unloaded. Reload into the blocked state.
       try { window.sessionStorage.removeItem(pendingMailerPath); } catch { /* optional storage */ }

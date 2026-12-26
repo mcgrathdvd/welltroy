@@ -407,6 +407,7 @@ test('all published buyer templates have one fixed download identifier and packa
     ['poly-mailer-logo-brief','poly-mailers','poly-mailer-logo-quote-brief.txt'],
     ['clothing-fit-record','poly-mailers','clothing-mailer-fit-record.txt'],
     ['bubble-mailer-brief','poly-bubble-mailers','bubble-mailer-quote-brief.txt'],
+    ['artwork-approval','multiple-products','packaging-artwork-approval.txt'],
     ['packaging-quality-brief','multiple-products','packaging-quality-review-brief.txt'],
     ['mailer-sample-check','multiple-products','mailer-label-and-sample-check.txt'],
     ['mailer-reorder-record','multiple-products','mailer-reorder-and-change-record.txt'],
@@ -496,4 +497,36 @@ test('runtime identifies quote buttons inside a matching case without duplicate 
     section='buyer-project';env.listeners.click(click());await Promise.resolve();
     assert.equal(quotes().length,2);assert.equal(quotes()[1][2].placement,'product-details');assert.equal(quotes()[1][2].project_id,undefined);
   } finally {env.restore();}
+});
+
+test('AI visit labels travel to a quote after consent without leaking conversation data', async()=>{
+ const session=new Map();
+ const landing=await environment({session,pathname:'/products/poly-mailers/',referrer:'https://chatgpt.com/c/secret?q=private'});
+ try {
+  assert.equal(session.size,0);
+  landing.accept.listeners.click();
+  assert.equal(session.size,1);
+  assert.doesNotMatch(JSON.stringify([...session]),/secret|private/);
+ } finally {landing.restore();}
+ const quote=await environment({session,referrer:'https://welltroy.com/products/poly-mailers/',choice:'granted'});
+ try {
+  quote.mod.track('quote_submit_success',{product_slug:'poly-mailers'});
+  const data=window.dataLayer.find(x=>x[1]==='quote_submit_success')[2];
+  assert.equal(data.ai_provider,'chatgpt');
+  assert.equal(data.ai_signal,'referrer');
+  assert.equal(data.entry_source,'internal');
+  quote.reject.listeners.click();
+  assert.equal(session.size,0);
+ } finally {quote.restore();}
+});
+
+test('ChatGPT tag without referrer stays distinguishable from a verified domain', async()=>{
+ const env=await environment({referrer:'',search:'?utm_source=chatgpt.com&query=private',choice:'granted'});
+ try {
+  const data=window.dataLayer.find(x=>x[1]==='page_view')[2];
+  assert.equal(data.ai_provider,'chatgpt');
+  assert.equal(data.ai_signal,'utm');
+  assert.equal(data.page_referrer,'');
+  assert.doesNotMatch(JSON.stringify(data),/private/);
+ } finally {env.restore();}
 });

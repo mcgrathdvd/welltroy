@@ -14,3 +14,14 @@ export function calculateHoneycombUsage({ rollMetres, drawCentimetres, allowance
   if (packsPerRoll < 1) throw new RangeError('One complete pack needs more paper than the entered roll contains. Check the units, roll length or trial method.');
   return { allowedDrawCentimetres, packsPerRoll, rollsNeeded: Math.ceil(packs / packsPerRoll) };
 }
+
+/** Reuse the whole-pack yield. The last roll may carry over to another order. */
+export function estimatePaperCost({ packsPerRoll, rollsNeeded }, price) {
+  const input = price.trim();
+  if (!input) return null;
+  if (!/^\d{1,8}(?:[.]\d{1,4})?$/.test(input) || Number(input) <= 0) {
+    throw new RangeError('Enter a positive roll price below 100,000,000 using a decimal point and up to four decimal places, or leave it blank.');
+  }
+  const rollPrice = Number(input);
+  return { perPack: rollPrice / packsPerRoll, purchaseTotal: rollPrice * rollsNeeded };
+}

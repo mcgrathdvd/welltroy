@@ -113,7 +113,7 @@ export const catalogueProducts = [
     group: "Mailing & Protective Packaging",
     eyebrow: "Protective packaging with visual impact",
     intro: `Welltroy supplies metallic reflective and holographic bubble mailers, with samples available for both finishes. Compare nine catalogue outer sizes, then confirm usable inner space, the exact finish and logo printing for your product. ${coreOrderPolicy.quantityHelp}`,
-    meta: "Custom metallic and holographic bubble mailers with MOQ 500 pieces. Compare nine catalogue sizes, finish samples and logo printing; confirm your order breakdown.",
+    meta: "Compare 9 metallic and holographic bubble mailer sizes using your packed dimensions. Request finish samples and logo printing details. MOQ starts at 500 pieces.",
     highlights: ["9 catalogue sizes", "Metallic & holographic finishes", "Internal cushioning", "Samples for both finishes"],
     sizeLabel: "Outer dimension (Width × Length + Flap)",
     sizes: [["MB01","11 × 13 + 4 cm"],["MB02","15 × 13 + 4 cm"],["MB03","15 × 18 + 4 cm"],["MB04","15 × 20 + 4 cm"],["MB05","18 × 23 + 4 cm"],["MB06","20 × 28 + 4 cm"],["MB07","23 × 29 + 4 cm"],["MB08","25 × 30 + 4 cm"],["MB09","35 × 40 + 4 cm"]],

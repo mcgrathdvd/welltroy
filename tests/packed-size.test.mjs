@@ -9,11 +9,11 @@ const catalogue = Object.fromEntries(products.map(p => [p.slug, p.sizes]));
 const measurement = { unit: 'cm', width: 24, length: 30, thickness: 4, allowance: 2 };
 const ids = result => result.candidates.map(c => c.model);
 
-test('the three guide examples return the same first models as the product size tool', () => {
+test('the four guide examples return the same first models as the product size tool', () => {
   const result = Object.values(packedSizeExamples).map(example =>
     comparePackedSizes(example.product, catalogue[example.product], example).candidates[0].model
   );
-  assert.deepEqual(result, ['P04', 'P05', 'BM08']);
+  assert.deepEqual(result, ['P04', 'P05', 'MB06', 'BM08']);
 });
 
 test('length input works with the native controls-collection length property and deep links open the tool', () => {
@@ -73,8 +73,8 @@ test('invalid dimensions, units and unsupported products do not create candidate
   assert.equal(comparePackedSizes('thermal-labels', [], measurement), null);
   for (const text of ['25 × 30 in', '20 x 30 cm', '0 × 30 cm', '25 × 30 + flap cm']) assert.equal(parseOuterSize(text), null);
 });
-test('all three actual catalogues parse, and oversized packs produce no forced recommendation', () => {
-  for (const product of ['poly-mailers', 'poly-bubble-mailers', 'zipper-bags']) {
+test('all four actual catalogues parse, and oversized packs produce no forced recommendation', () => {
+  for (const product of ['poly-mailers', 'poly-bubble-mailers', 'zipper-bags', 'metallic-bubble-mailers']) {
     assert.ok(catalogue[product].every(([, size]) => parseOuterSize(size)));
     const result = comparePackedSizes(product, catalogue[product], { ...measurement, width: 500, length: 500 });
     assert.equal(result.compared, catalogue[product].length);

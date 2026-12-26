@@ -1,0 +1,32 @@
+WELLTROY   /   PACKAGING ARTWORK APPROVAL RECORD
+Use one record per size, design and print version. Keep with the final proof.
+This worksheet does not authorize production.
+
+Project / buyer _______________________  Date ____________  Owner ______________
+Product / model _______________________  Quantity for this version ______________
+Dimensions and units __________________  Material / finish _____________________
+
+01   FILES
+Artwork filename and revision __________________________________________________
+Approved dieline ID and date ___________________________________________________
+Proof ID ____________________________    Replaces _______________________________
+[ ] Correct size and artwork version   [ ] Fonts and linked images checked
+[ ] Front, back, flap and opening direction confirmed
+
+02   PRINT AND SAMPLE
+Logo width and placement _______________________________________________________
+Color reference / white ink ____________________________________________________
+[ ] Supplier confirmed bleed, seams and safe area against this dieline
+[ ] Text, codes and label position checked at actual print size
+[ ] Color and finish checked against the agreed reference
+Physical sample required? _________  Sample ID / reason if waived _______________
+Outstanding changes, owner and due date _________________________________________
+________________________________________________________________________________
+
+03   DECISION
+[ ] Revise and resubmit   [ ] Await physical sample   [ ] Ready for written approval
+Reviewer ______________________________  Date __________________________________
+Final written approval reference _______________________________________________
+If dimensions, artwork or materials change, identify which checks must be repeated.
+
+https://welltroy.com/guides/logo-artwork-checklist/

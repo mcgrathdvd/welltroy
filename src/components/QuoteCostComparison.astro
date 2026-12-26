@@ -1,0 +1,50 @@
+<section class="cost-check" aria-labelledby="cost-comparison">
+  <h2 id="cost-comparison">How much do 500 vs 1,000 custom poly mailers cost?</h2>
+  <p>Multiply each quoted unit price by its quantity, add any separate charges, then divide by the quantity to find the cost per mailer. A lower cost per bag can still mean a higher payment for the order.</p>
+  <p>Compare the same size, film, artwork, currency and delivery terms. Include setup, freight and other agreed costs only once. If a charge is unknown, ask for it before comparing totals.</p>
+  <form id="compare-quotes" hidden autocomplete="off">
+    <p id="cost-note">Enter prices in one currency using a decimal point. Use up to six decimals for unit prices and two for extra charges. Enter 0 if all charges are included.</p>
+    <div class="pair">
+      {[500,1000].map((qty,i) => <fieldset>
+        <legend>Quote {i ? 'B' : 'A'}</legend>
+        <label>Quantity (pieces)<input name={'qty'+i} type="number" min="1" max="99999999" value={qty} required /></label>
+        <label>Price per piece<input name={'unit'+i} inputmode="decimal" maxlength="12" required aria-describedby="cost-note" /></label>
+        <label>Extra charges per order<input name={'extra'+i} inputmode="decimal" maxlength="12" required aria-describedby="cost-note" /></label>
+      </fieldset>)}
+    </div>
+    <button class="button" type="submit">Compare costs</button>
+    <output aria-live="polite"></output>
+  </form>
+  <a class="text-link" href="/products/poly-mailers/#quote-delivery-checks">Request two quantities for the same specifications →</a>
+</section>
+<style>
+  .cost-check{padding:clamp(14px,3vw,26px);background:#f4f6f0;border-radius:16px;margin:2rem 0;overflow-wrap:anywhere}
+  .cost-check h2{margin-top:0;scroll-margin-top:120px}
+  .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:18px;margin-bottom:1rem}
+  fieldset{min-width:0;margin:0;padding:0;border:0}
+  legend,label{display:block;font-weight:700;margin:.6rem 0}
+  input{display:block;width:100%;box-sizing:border-box;min-width:0;margin-top:5px;padding:10px;border:1px solid #728477;border-radius:6px;background:white;color:#173d2f;font:inherit}
+  output{display:block;white-space:pre-line;line-height:1.7;margin:1rem 0;font-variant-numeric:tabular-nums}
+</style>
+<script>
+  import {compareQuotes} from '../compare-quotes.mjs';
+  const form = document.querySelector<HTMLFormElement>('#compare-quotes');
+  const result = form?.querySelector('output');
+  if (form && result) {
+    const money = new Intl.NumberFormat('en', {minimumFractionDigits:2, maximumFractionDigits:2});
+    const rate = new Intl.NumberFormat('en', {minimumFractionDigits:2, maximumFractionDigits:8});
+    form.addEventListener('input', () => { result.value = ''; });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const read = (i:number) => ({quantity:data.get('qty'+i), unit:data.get('unit'+i), extras:data.get('extra'+i)});
+      try {
+        const costs = compareQuotes(read(0),read(1));
+        result.value = costs.map(({total,perPiece},i) =>
+          'Quote ' + (i ? 'B' : 'A') + ' — ' + money.format(total) + ' total · ' + rate.format(perPiece) + ' per mailer'
+        ).join('\n') + '\nEstimates in your currency. Goods subtotals are rounded to two decimals.';
+      } catch (error) { result.value = error instanceof Error ? error.message : 'Check both quotes.'; }
+    });
+    form.hidden = false;
+  }
+</script>

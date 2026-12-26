@@ -1,4 +1,5 @@
 ---
+import QuoteCostComparison from '../../components/QuoteCostComparison.astro';
 import Layout from '../../layouts/Layout.astro';
 import { site } from '../../data.mjs';
 import { orderTerms, coreOrderPolicy } from '../../ordering.mjs';
@@ -9,7 +10,7 @@ const schema = {
   author: { '@id': `${site.origin}/#organization` },
   publisher: { '@id': `${site.origin}/#organization` },
   mainEntityOfPage: `${site.origin}${path}`,
-  datePublished: '2026-10-18', dateModified: '2026-11-07', inLanguage: 'en'
+  datePublished: '2026-10-18', dateModified: '2026-12-27', inLanguage: 'en'
 };
 const breadcrumbs = {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -40,13 +41,13 @@ const costFactors = [
   ['Samples and delivery', 'Sample route, destination, arrival requirement and requested delivery scope.', 'Separate the product price, applicable sample-related items, courier and bulk delivery charges.']
 ];
 ---
-<Layout title="Poly Mailer Cost & MOQ | Custom Quote Guide | Welltroy" description="Understand the details behind a poly mailer quote: size, film thickness, printing, quantity per design, setup and delivery. MOQ 500 pieces; confirm the order breakdown." canonicalPath={path} schemas={[schema, breadcrumbs]} quoteProduct="poly-mailers" contactContext="Poly mailer cost, minimum quantity and itemized quotation">
+<Layout title="Custom Poly Mailer Cost Calculator & MOQ | Welltroy" description="Compare quotes for 500 and 1,000 custom poly mailers. Calculate order totals and cost per bag with setup and shipping, then check minimums by design." canonicalPath={path} schemas={[schema, breadcrumbs]} quoteProduct="poly-mailers" contactContext="Poly mailer cost, minimum quantity and itemized quotation">
   <section class="page-hero"><div class="container">
     <div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Buying Guides</a> / Cost &amp; MOQ</div>
     <p class="eyebrow">Plan a comparison-ready custom order</p><h1>{title}</h1>
     <p class="lead">Request a poly mailer price against a clear size, material, print design and quantity. The MOQ for Welltroy poly mailers is {coreOrderPolicy.pieces} pieces. Confirm the size/design breakdown and separate the product price from setup, sample-related and delivery charges.</p>
-    <p class="muted">By Welltroy · Updated <time datetime="2026-11-07">7 November 2026</time></p>
-    <nav class="anchor-links" aria-label="In this guide"><a href="#poly-cost">Cost details</a><a href="#minimum">MOQ &amp; order breakdown</a><a href="#total-cost">Itemized quote</a><a href="#details">Prepare the details</a><a href="#example">Enquiry example</a><a href="#brief">Use the brief</a></nav>
+    <p class="muted">By Welltroy · Updated <time datetime="2026-12-27">27 December 2026</time></p>
+    <nav class="anchor-links" aria-label="In this guide"><a href="#cost-comparison">Compare costs</a><a href="#poly-cost">Cost details</a><a href="#minimum">MOQ &amp; order breakdown</a><a href="#total-cost">Itemized quote</a><a href="#details">Prepare the details</a><a href="#example">Enquiry example</a><a href="#brief">Use the brief</a></nav>
   </div></section>
   <section class="section"><div class="container article-layout">
     <article class="article-main">
@@ -71,6 +72,7 @@ const costFactors = [
       <p>This is an illustrative brief, not a completed customer project or a confirmed specification:</p>
       <blockquote>We are comparing 500 poly mailers in one size and one artwork for folded clothing. The packed item measures 24 × 30 × 4 cm. Please recommend a suitable bag size and confirm usable space, material, closure and logo printing options. We have an editable AI logo and need a sample before confirming the bulk order. Delivery is to our stated country and postcode; please quote production and transport separately.</blockquote>
       <p>The packed measurements in this example are not a recommended bag size. In your own enquiry, replace them with your measurements and include your actual destination and timing.</p>
+      <QuoteCostComparison />
       <h2 id="total-cost">Request an Itemized Quotation</h2>
       <p>Ask the quotation to identify the product unit price and quantity for each version, currency, applicable setup, sample-related items, packing and delivery. Confirm whether each additional item is included, charged separately, estimated, excluded or still pending.</p>
       <div class="guide-callout"><strong>Use confirmed amounts for the same scope.</strong><p>Product amount = quoted unit price × quoted quantity for each version. Add the applicable, confirmed setup, sample-related, packing and delivery items once. Keep currencies separate and ask which destination charges, duties or taxes are included. An unknown charge remains pending; treating it as zero makes the comparison incomplete.</p></div>

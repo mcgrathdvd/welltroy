@@ -3,18 +3,18 @@ import Layout from "../../layouts/Layout.astro";
 import HoneycombMedia from "../../components/HoneycombMedia.astro";
 import { site } from "../../data.mjs";
 const path = "/guides/honeycomb-paper-wrap-bottles-gifts/";
-const title = "How to Use Honeycomb Paper Wrap for Bottles and Gifts";
-const schema = { "@context": "https://schema.org", "@type": "Article", headline: title, author: { "@type": "Organization", name: "Welltroy" }, publisher: { "@type": "Organization", name: "Welltroy" }, mainEntityOfPage: `${site.origin}${path}`, datePublished: "2026-10-23", dateModified: "2026-12-05" };
+const title = "How to Use Honeycomb Packing Paper for Bottles and Gifts";
+const schema = { "@context": "https://schema.org", "@type": "Article", headline: title, author: { "@type": "Organization", name: "Welltroy" }, publisher: { "@type": "Organization", name: "Welltroy" }, mainEntityOfPage: `${site.origin}${path}`, datePublished: "2026-10-23", dateModified: "2026-12-26" };
 const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: site.origin }, { "@type": "ListItem", position: 2, name: "Buying Guide", item: `${site.origin}/guides/` }, { "@type": "ListItem", position: 3, name: "Honeycomb paper wrap for bottles and gifts", item: `${site.origin}${path}` }] };
 ---
-<Layout title={`${title} | Welltroy`} description="Learn how to wrap bottles and gifts with honeycomb paper. Use your packing-trial measurements in the roll usage calculator and plan whole rolls for an order." quoteProduct="honeycomb-paper-rolls" contactContext="Honeycomb paper roll usage planning" canonicalPath={path} schemas={[schema, breadcrumbs]}>
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Buying Guide</a> / Honeycomb paper wrap</div><p class="eyebrow">Protective wrapping guide</p><h1>{title}</h1><p class="lead">Stretch the die-cut sheet to open its honeycomb cells, wrap the actual product with enough overlap to hold the layer in place, then place it in a correctly sized outer box. For bottles, ceramics and other fragile items, test the complete pack and shipping route. The wrap alone does not establish transit protection.</p><nav class="anchor-links" aria-label="In this guide"><a href="#steps">Wrapping steps</a><a href="#sizes">Roll options</a><a href="#roll-order-example">Roll quantity example</a><a href="#limits">Protection limits</a><a href="#quote">Quote brief</a></nav></div></section>
-  <section class="section"><div class="container article-layout"><article class="article-main"><p class="muted">By <a href="/about/">Welltroy</a> · Updated <time datetime="2026-12-05">5 December 2026</time></p>
+<Layout title={`${title} | Welltroy`} description="Wrap bottles and gifts step by step. Use a packing trial to calculate packs per roll, whole rolls to buy and paper cost per pack from your supplier’s quote." quoteProduct="honeycomb-paper-rolls" contactContext="Honeycomb paper roll usage planning" canonicalPath={path} schemas={[schema, breadcrumbs]}>
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Buying Guide</a> / Honeycomb paper wrap</div><p class="eyebrow">Protective wrapping guide</p><h1>{title}</h1><p class="lead">Stretch the die-cut sheet to open its honeycomb cells, wrap the actual product with enough overlap to hold the layer in place, then place it in a correctly sized outer box. For bottles, ceramics and other fragile items, test the complete pack and shipping route. The wrap alone does not establish transit protection.</p><nav class="anchor-links" aria-label="In this guide"><a href="#steps">Wrapping steps</a><a href="#sizes">Roll options</a><a href="#roll-order-example">Roll quantity example</a><a href="#usage-calculator">Roll &amp; cost calculator</a><a href="#limits">Protection limits</a><a href="#quote">Quote brief</a></nav></div></section>
+  <section class="section"><div class="container article-layout"><article class="article-main"><p class="muted">By <a href="/about/">Welltroy</a> · Updated <time datetime="2026-12-26">26 December 2026</time></p>
     <div class="guide-callout" id="plan-roll-order">
       <h2>Estimate and Choose Your Rolls</h2>
       <p>Measure the unexpanded paper used per package, then estimate how many rolls to order. Start with one complete roll for a packing trial.</p>
       <div class="button-row">
-        <a class="button" href="#usage-calculator">Calculate How Many Rolls You Need</a>
+        <a class="button" href="#usage-calculator">Calculate Roll Quantity &amp; Cost</a>
         <a class="text-link" href="/products/honeycomb-paper-rolls/#roll-ordering">Check regular roll options →</a>
         <a class="text-link" href="/products/colored-honeycomb-paper-rolls/#roll-ordering">Check colored roll options →</a>
       </div>
@@ -41,18 +41,22 @@ const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList
       <p>These are example inputs. <a href="#usage-calculator">Enter your own trial measurements in the roll calculator →</a></p>
     </div>
     <section class="usage-tool" aria-labelledby="usage-calculator">
-      <h3 id="usage-calculator">Honeycomb Paper Roll Usage Calculator</h3>
+      <h3 id="usage-calculator">Honeycomb Paper Roll &amp; Cost Calculator</h3>
       <p>Measure the <strong>unexpanded paper drawn from the roll per completed pack</strong>, including all cuts and layers. Use a roll length quoted on that same unexpanded basis. Do not enter expanded sheet length. Check several real packs before choosing your planning figure.</p>
       <p>An extra 10% paper allowance means a measured 80 cm becomes 88 cm per pack. It is an addition to measured consumption, not a percentage removed from the roll. The calculator rounds down to complete packs per roll, then rounds up to whole rolls for the order; leftover cuts are not joined between rolls.</p>
+      <h4>How much does honeycomb paper cost per pack?</h4>
+      <p>Divide the price of one roll by the number of complete packs it can wrap. In the example above, divide your roll price by 56. For 120 packs, budget for three rolls. The last roll can still wrap another 48 packs if you keep the unused paper for the next order.</p>
+      <p>Compare quotes in the same currency with the same delivery terms. Use a separate packing trial for each width or paper grade. Include freight in the roll price only if you want it counted in the estimate.</p>
       <form id="honeycomb-usage-form" hidden novalidate>
         <div class="usage-inputs">
           <label for="roll-metres">Unexpanded roll length (m)<input id="roll-metres" name="rollMetres" type="number" inputmode="decimal" min="0.001" max="1000000" step="any" required aria-describedby="usage-basis" /></label>
           <label for="draw-centimetres">Measured paper per pack (cm)<input id="draw-centimetres" name="drawCentimetres" type="number" inputmode="decimal" min="0.001" max="100000000" step="any" required aria-describedby="usage-basis" /></label>
           <label for="paper-allowance">Extra paper allowance (%)<input id="paper-allowance" name="allowancePercent" type="number" inputmode="decimal" min="0" max="100" step="any" value="0" required /></label>
           <label for="pack-quantity">Order quantity (complete packs)<input id="pack-quantity" name="packs" type="number" inputmode="numeric" min="1" max="10000000" step="1" required /></label>
+          <label for="roll-price">Price per roll (optional, your currency)<input id="roll-price" name="rollPrice" type="text" inputmode="decimal" maxlength="18" placeholder="Enter your quoted price" aria-describedby="usage-basis" /></label>
         </div>
-        <p id="usage-basis" class="muted">Use the same roll width and packing method as your trial. Enter your measurements; no catalogue option is selected automatically.</p>
-        <div class="usage-actions"><button class="button" type="submit">Calculate whole rolls</button><button class="usage-example" type="button" id="usage-example">Try a calculation example</button></div>
+        <p id="usage-basis" class="muted">Enter a price without currency symbols or thousands separators. Leave it blank for quantities only. Use the same roll width and packing method as your trial. Enter your measurements; no catalogue option is selected automatically.</p>
+        <div class="usage-actions"><button class="button" type="submit">Calculate estimate</button><button class="usage-example" type="button" id="usage-example">Try a calculation example</button></div>
         <p id="usage-example-note" class="muted" hidden>Example only: a 50 m roll, 80 cm per pack, 10% extra paper and 120 packs. Replace these figures with your own trial and quoted specification.</p>
         <p id="usage-error" role="alert" hidden></p>
         <div id="usage-result" class="usage-result" role="status" aria-live="polite" aria-atomic="true" hidden></div>
@@ -80,7 +84,7 @@ const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList
 </Layout>
 <style>.article-main{min-width:0}.article-main li{margin:0 0 10px}.article-main td{min-width:145px;vertical-align:top}h2[id],h3[id]{scroll-margin-top:120px}.usage-tool{padding:24px;border:1px solid #d6ddd4;border-radius:16px;background:#f4f6f0;margin:24px 0}.usage-tool h3{margin-top:0}.usage-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.usage-inputs label{display:grid;gap:8px;font-weight:700;min-width:0}.usage-inputs input{width:100%;min-width:0;box-sizing:border-box;padding:12px;border:1px solid #728477;border-radius:6px;background:white;color:#173d2f;font:inherit}.usage-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.usage-example{font:inherit;text-decoration:underline;color:#173d2f;background:transparent;border:0;padding:12px 0;cursor:pointer}.usage-result{margin-top:20px;border-left:4px solid #b49b39;padding:14px;background:white;white-space:pre-line;font-weight:700}#usage-error{color:#8b251c;font-weight:700}.usage-tool [hidden]{display:none}@media(max-width:600px){.usage-tool{padding:18px}.usage-inputs{grid-template-columns:1fr}.usage-actions .button{width:100%}}</style>
 <script>
-  import { calculateHoneycombUsage } from '../../honeycomb-usage.mjs';
+  import { calculateHoneycombUsage, estimatePaperCost } from '../../honeycomb-usage.mjs';
   const form = document.querySelector<HTMLFormElement>('#honeycomb-usage-form');
   const result = document.querySelector<HTMLElement>('#usage-result');
   const error = document.querySelector<HTMLElement>('#usage-error');
@@ -96,10 +100,18 @@ const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList
       quoteOptions.hidden = true;
       const data = new FormData(form);
       try {
-        if ([...data.values()].some(value => String(value).trim() === '')) throw new RangeError('Complete all four fields. Enter 0 if no extra paper allowance is needed.');
+        if (['rollMetres', 'drawCentimetres', 'allowancePercent', 'packs'].some(key => String(data.get(key) ?? '').trim() === '')) throw new RangeError('Complete the four required fields. Enter 0 if no extra paper allowance is needed.');
         const rollMetres = Number(data.get('rollMetres'));
         const plan = calculateHoneycombUsage({ rollMetres, drawCentimetres: Number(data.get('drawCentimetres')), allowancePercent: Number(data.get('allowancePercent')), packs: Number(data.get('packs')) });
         result.textContent = `Paper per pack with allowance: ${number.format(plan.allowedDrawCentimetres)} cm\nComplete packs per roll: ${number.format(plan.packsPerRoll)}\nWhole rolls for this order: ${number.format(plan.rollsNeeded)}`;
+        const cost = estimatePaperCost(plan, String(data.get('rollPrice') ?? ''));
+        if (cost) {
+          const amount = new Intl.NumberFormat('en', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+          const unit = cost.perPack < 0.0001 ? '<0.0001' : amount.format(cost.perPack);
+          result.textContent += '\nEstimated paper cost per pack at full roll use: ' + unit
+            + '\nPurchase total for whole rolls: ' + amount.format(cost.purchaseTotal)
+            + '\nBoth amounts use the currency you entered.';
+        }
         result.hidden = false;
         if (note.hidden) {
           for (const link of quoteLinks) {
@@ -120,7 +132,7 @@ const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList
     form.addEventListener('submit', event => { event.preventDefault(); calculate(); });
     form.addEventListener('input', () => { result.hidden = true; error.hidden = true; note.hidden = true; quoteOptions.hidden = true; });
     example.addEventListener('click', () => {
-      const values = { rollMetres: '50', drawCentimetres: '80', allowancePercent: '10', packs: '120' };
+      const values = { rollMetres: '50', drawCentimetres: '80', allowancePercent: '10', packs: '120', rollPrice: '' };
       for (const [name, value] of Object.entries(values)) {
         const input = form.elements.namedItem(name);
         if (input instanceof HTMLInputElement) input.value = value;

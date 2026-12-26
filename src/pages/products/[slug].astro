@@ -34,7 +34,8 @@ export function getStaticPaths() {
 const { product } = Astro.props;
 const honeycombVariant = product.slug === "honeycomb-paper-rolls" ? "rolls" : product.slug === "colored-honeycomb-paper-rolls" ? "colors" : undefined;
 const secondaryProject = secondaryBuyerProjects[product.slug];
-const hasSizeComparison = ["poly-mailers", "poly-bubble-mailers", "zipper-bags"].includes(product.slug);
+import { comparisonProducts } from "../../packed-size.mjs";
+const hasSizeComparison = comparisonProducts.includes(product.slug);
 const hasQuoteBrief = Object.hasOwn(briefProducts, product.slug);
 const hasSpecificationChecks = Object.hasOwn(bagSpecifications, product.slug);
 const extraBuyerQuestions = buyerQuestions[product.slug] || [];
@@ -111,7 +112,7 @@ const searchTitles = {
   'biodegradable-mailers': 'Biodegradable Mailers | Sizes & Material Details | Welltroy',
   'poly-bubble-mailers': 'Custom Poly Bubble Mailers | MOQ 500 | Welltroy',
   'yellow-kraft-bubble-mailers': 'Custom Kraft Bubble Mailers | MOQ 500 | Welltroy',
-  'metallic-bubble-mailers': 'Custom Metallic & Holographic Bubble Mailers | Welltroy',
+  'metallic-bubble-mailers': 'Holographic & Metallic Bubble Mailers | MOQ 500 | Welltroy',
   'zipper-bags': 'Frosted & Clear Garment Zipper Bags | MOQ 500 | Welltroy',
   'kraft-paper-bags': 'Custom Kraft Paper Bags | Sizes & Logo Printing | Welltroy',
   'paper-gift-bags': 'Custom Paper Gift Bags | Sizes & Printing | Welltroy',
@@ -154,7 +155,7 @@ const publishedContentDates = {
   "kraft-paper-bags": "2026-11-23",
   "paper-gift-bags": "2026-11-23",
   "zipper-bags": "2026-11-29",
-  "metallic-bubble-mailers": "2026-11-29",
+  "metallic-bubble-mailers": "2026-12-26",
   "honeycomb-paper-rolls": "2026-12-05",
   "colored-honeycomb-paper-rolls": "2026-12-05"
 };

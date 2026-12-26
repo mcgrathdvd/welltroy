@@ -1,3 +1,4 @@
+import {aiProvider} from './ai-entry.mjs';
 import {catalogueModels} from './catalogue-models.mjs';
 import {customerProjects,buyerResources,mailerPathSection} from './buyer-actions.mjs';
 import {packedSizeExamples} from './packed-size.mjs';
@@ -81,7 +82,7 @@ export function sourceInfo(referrer, currentOrigin) {
     if (!['https:','http:'].includes(u.protocol)) throw Error();
     if (u.origin === currentOrigin) return { entry_source:'internal', page_referrer:'' };
     const h = u.hostname.replace(/^www\./,'');
-    const ai = /(^|\.)(chatgpt\.com|chat\.openai\.com|perplexity\.ai|copilot\.microsoft\.com|claude\.ai|gemini\.google\.com)$/.test(h);
+    const ai = aiProvider(u);
     const googleSearch = !u.port && !u.username && !u.password && googleSearchDomains.has(h);
     const search = googleSearch || /(^|\.)(bing\.com|duckduckgo\.com|search\.yahoo\.com)$/.test(h);
     const social = /(^|\.)(linkedin\.com|pinterest\.com|facebook\.com|instagram\.com|youtube\.com|t\.co)$/.test(h);

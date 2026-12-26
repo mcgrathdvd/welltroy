@@ -9,6 +9,7 @@ export const buyerResources = new Map([
   ['poly-mailer-logo-brief', {product:'poly-mailers', path:'/downloads/poly-mailer-logo-quote-brief.txt'}],
   ['clothing-fit-record', {product:'poly-mailers', path:'/downloads/clothing-mailer-fit-record.txt'}],
   ['bubble-mailer-brief', {product:'poly-bubble-mailers', path:'/downloads/bubble-mailer-quote-brief.txt'}],
+  ['artwork-approval', {product:'multiple-products', path:'/downloads/packaging-artwork-approval.txt'}],
   ['packaging-quality-brief', {product:'multiple-products', path:'/downloads/packaging-quality-review-brief.txt'}],
   ['mailer-sample-check', {product:'multiple-products', path:'/downloads/mailer-label-and-sample-check.txt'}],
   ['mailer-reorder-record', {product:'multiple-products', path:'/downloads/mailer-reorder-and-change-record.txt'}],
