@@ -10,7 +10,7 @@ import { getProductVisual } from "../../product-images.mjs";
 import packingSource from "../../assets/new-products/poly-mailers-apparel-packing.jpg";
 const packing = await getProductVisual(packingSource);
 const path = "/guides/mailer-size-for-clothing/";
-const title = "How to Choose the Right Mailer Size for Clothing";
+const title = "Poly Mailer Size Chart for T-Shirts and Hoodies";
 const modelChecks = {
   P03: "Falls below the starting width and body length, even with zero extra allowance.",
   P04: "First sample to check with zero extra allowance. Its listed outer width is right at the starting width.",
@@ -21,15 +21,44 @@ const exampleModels = catalogue.filter(([model]) => model in modelChecks);
 const sizingScenarios = ['folded-garment-0', 'folded-garment-1'].map(exampleId => ({
   exampleId, ...comparePackedSizes("poly-mailers", catalogue, packedSizeExamples[exampleId])
 }));
-const schema = { "@context": "https://schema.org", "@type": "Article", headline: title, author: { "@id": `${site.origin}/#organization` }, publisher: { "@id": `${site.origin}/#organization` }, mainEntityOfPage: `${site.origin}${path}`, image: new URL(packing.imageFull, site.origin).toString(), datePublished: "2026-10-20", dateModified: "2026-12-06", inLanguage: "en" };
+const clothingExamples = [
+  ['single-tee', 'One T-shirt'],
+  ['folded-hoodie', 'One hoodie'],
+  ['two-garments', 'Two garments']
+].map(([id, label]) => {
+  const {input, reference, candidates} = comparePackedSizes('poly-mailers', catalogue, packedSizeExamples[id]);
+  return {id, label, input, reference, candidate:candidates[0]};
+});
+const schema = { "@context": "https://schema.org", "@type": "Article", headline: title, author: { "@id": `${site.origin}/#organization` }, publisher: { "@id": `${site.origin}/#organization` }, mainEntityOfPage: `${site.origin}${path}`, image: new URL(packing.imageFull, site.origin).toString(), datePublished: "2026-10-20", dateModified: "2026-12-27", inLanguage: "en" };
 const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: site.origin }, { "@type": "ListItem", position: 2, name: "Buying Guides", item: `${site.origin}/guides/` }, { "@type": "ListItem", position: 3, name: "Clothing mailer size", item: `${site.origin}${path}` }] };
 ---
-<Layout title={`${title} | Welltroy`} description="Choose a poly mailer for a sweatshirt or clothing order. Measure the complete pack, compare P03-P05 outer sizes in cm and inches, and request fit-check samples." quoteProduct="poly-mailers" contactContext="Clothing mailer fit check" canonicalPath={path} schemas={[schema, breadcrumbs]} ogImage={packing.imageFull} ogImageAlt="Folded clothing being packed into a printed pink poly mailer">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Buying Guides</a> / Clothing mailer size</div><p class="eyebrow">Clothing packaging guide</p><h1>{title}</h1><p class="lead">Fold and pack the garment as it will ship, then measure packed width, length and thickness. Compare those measurements with candidate mailers, allowing space for insertion and closure. Confirm usable inner dimensions and test a sample before ordering: the catalogue lists outer dimensions.</p><p class="muted">By Welltroy · Updated <time datetime="2026-12-06">6 December 2026</time></p><nav class="anchor-links" aria-label="In this guide"><a href="#sweatshirt">Sweatshirt sizing</a><a href="#measure">Measure</a><a href="#packing-reference">Packing reference</a><a href="#measurement-record">Record measurements</a><a href="#models">Compare models</a><a href="#film-thickness">Thickness units</a><a href="#film-thickness-check">Check film thickness</a><a href="#test">Test the fit</a><a href="#quote">Send a brief</a></nav></div></section>
+<Layout title={`${title} | Welltroy`} description="Compare poly mailer sizes for a T-shirt, hoodie or two garments in cm and inches. Enter your folded pack measurements to shortlist samples before ordering." quoteProduct="poly-mailers" contactContext="Clothing mailer fit check" canonicalPath={path} schemas={[schema, breadcrumbs]} ogImage={packing.imageFull} ogImageAlt="Folded clothing being packed into a printed pink poly mailer">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Buying Guides</a> / Clothing mailer size</div><p class="eyebrow">Clothing packaging guide</p><h1>{title}</h1><p class="lead">Fold and pack the garment as it will ship, then measure packed width, length and thickness. Compare those measurements with candidate mailers, allowing space for insertion and closure. Confirm usable inner dimensions and test a sample before ordering: the catalogue lists outer dimensions.</p><p class="muted">By Welltroy · Updated <time datetime="2026-12-27">27 December 2026</time></p><nav class="anchor-links" aria-label="In this guide"><a href="#size-chart">Size chart</a><a href="#sweatshirt">Sweatshirt sizing</a><a href="#measure">Measure</a><a href="#packing-reference">Packing reference</a><a href="#measurement-record">Record measurements</a><a href="#models">Compare models</a><a href="#film-thickness">Thickness units</a><a href="#film-thickness-check">Check film thickness</a><a href="#test">Test the fit</a><a href="#quote">Send a brief</a></nav></div></section>
   <section class="section"><div class="container article-layout"><article class="article-main">
+    <h2 id="size-chart">Which poly mailer size should I try?</h2>
+    <p>Measure your folded order with the inner bag and inserts in place. For a first comparison, add the packed thickness and 2 cm of extra room to both width and length. Adjust the allowance in the calculator to suit your packing method.</p>
+    <p>These are hypothetical packs. The last column shows the first catalogue model to sample. The flap folds over the opening and adds no usable length.</p>
+    <div class="table-wrap" role="region" aria-label="Clothing mailer size examples" tabindex="0">
+      <table>
+        <caption>Clothing examples with a 2 cm allowance per dimension</caption>
+        <thead><tr><th scope="col">Order</th><th scope="col">Packed width × length × thickness</th><th scope="col">Starting width × length</th><th scope="col">Sample outer size + flap</th></tr></thead>
+        <tbody>
+          {clothingExamples.map(({id,label,input,reference,candidate}) => (
+            <tr>
+              <th scope="row">{label}</th>
+              <td>{input.width} × {input.length} × {input.thickness} cm</td>
+              <td>{reference.width} × {reference.length} cm</td>
+              <td><a class="text-link" href={`/products/poly-mailers/?size_example=${id}#size-comparison`}>Try {candidate.model} in the calculator →</a><br />{candidate.size}<br /><small>≈ {approximateInches(candidate.size)}</small></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>For the hoodie above, the starting width equals the full outer width of P05. Seams can narrow the opening. If your sample catches at the hood, compare the next wider option before ordering.</p>
+    <p><a class="button" href="/products/poly-mailers/#size-comparison">Check my own measurements</a></p>
     <h2 id="sweatshirt">What Size Poly Mailer Do I Need for a Sweatshirt?</h2>
     <p><strong>Choose from the sweatshirt's packed width, length and thickness, including the hood, inner bag and inserts.</strong> There is no single mailer size for every sweatshirt or hoodie: the garment's size, fabric, fold and number of items change the fit. A clothing size label such as S, M or L does not establish the shipping-pack dimensions.</p>
-    <p>Measure the full pack, compare candidate outer sizes in the table below, then request the usable inner dimensions and a sample. The 24 × 30 × 4 cm example is a separate hypothetical pack, not a standard sweatshirt size. Do not treat P04 or P05 as a fit guarantee for an unmeasured hoodie.</p>
+    <p>Measure the full pack, compare candidate outer sizes in the table below, then request the usable inner dimensions and a sample. The <a href="#models">24 × 30 × 4 cm comparison</a> shows how changing the allowance alone can change the first model to sample. Do not treat P04 or P05 as a fit guarantee for an unmeasured hoodie.</p>
     <p><strong>For T-shirts, mixed orders or several garments:</strong> repeat the same process with the complete parcel. Group orders by their measured packing needs; test the largest and thickest pack in each group before approving one bag size for that group.</p>
     <h2 id="measure">Measure the Actual Shipping Pack</h2>
     <MailerFitIllustration source={garmentFit} alt="Hands sliding a folded garment in a frosted inner bag into an open unpadded poly mailer">

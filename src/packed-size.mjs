@@ -2,6 +2,9 @@ export const comparisonProducts = ['poly-mailers', 'poly-bubble-mailers', 'zippe
 export const packedSizeExamples = {
   'folded-garment-0': { product: 'poly-mailers', unit: 'cm', width: 24, length: 30, thickness: 4, allowance: 0 },
   'folded-garment-1': { product: 'poly-mailers', unit: 'cm', width: 24, length: 30, thickness: 4, allowance: 1 },
+  'single-tee': { product: 'poly-mailers', unit: 'cm', width: 20, length: 25, thickness: 2, allowance: 2 },
+  'folded-hoodie': { product: 'poly-mailers', unit: 'cm', width: 25, length: 32, thickness: 5, allowance: 2 },
+  'two-garments': { product: 'poly-mailers', unit: 'cm', width: 28, length: 34, thickness: 9, allowance: 2 },
   'boxed-jewelry': { product: 'metallic-bubble-mailers', unit: 'cm', width: 15, length: 21, thickness: 3, allowance: 2 },
   'boxed-accessory': { product: 'poly-bubble-mailers', unit: 'cm', width: 20, length: 25, thickness: 3, allowance: 2 }
 };

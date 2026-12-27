@@ -18,6 +18,7 @@ test('retired catalogue and company pages redirect once to their matching curren
   '/product-catelog':'/catalogue/',
   '/web-agency-gb-contact-us':'/about/#contact',
   '/web-agency-gb-about-us':'/about/',
+  '/product/printed-packaging-mailers-bag-bubble-logo-shipping-suppliers-mail-bags': '/products/poly-bubble-mailers/',
   '/product/customized-printed-metallic-bubble-envelope-bags-waterproof-packaging-poly-bubble-mailers':'/products/metallic-bubble-mailers/',
   '/product/packaging-kraft-paper-shopping-bag':'/products/kraft-paper-bags/',
   '/product/custom-luxury-large-coffee-kraft-craft-black-brown-christmas-paper-bags-gift-shopping-bag':'/products/kraft-paper-bags/',

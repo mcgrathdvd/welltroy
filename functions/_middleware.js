@@ -76,6 +76,7 @@ export async function onRequest(context) {
     '/web-agency-gb-about-us': '/about/',
     // Exact retired product URLs observed in Search Console. Unmatched old
     // products keep their real status rather than redirecting to a guessed range.
+    '/product/printed-packaging-mailers-bag-bubble-logo-shipping-suppliers-mail-bags': '/products/poly-bubble-mailers/',
     '/product/customized-printed-metallic-bubble-envelope-bags-waterproof-packaging-poly-bubble-mailers': '/products/metallic-bubble-mailers/',
     '/product/packaging-kraft-paper-shopping-bag': '/products/kraft-paper-bags/',
     '/product/custom-luxury-large-coffee-kraft-craft-black-brown-christmas-paper-bags-gift-shopping-bag': '/products/kraft-paper-bags/',

@@ -9,11 +9,14 @@ const catalogue = Object.fromEntries(products.map(p => [p.slug, p.sizes]));
 const measurement = { unit: 'cm', width: 24, length: 30, thickness: 4, allowance: 2 };
 const ids = result => result.candidates.map(c => c.model);
 
-test('the four guide examples return the same first models as the product size tool', () => {
-  const result = Object.values(packedSizeExamples).map(example =>
+test('the guide examples return the same first models as the product size tool', () => {
+  const result = Object.entries(packedSizeExamples).map(([id, example]) => [id,
     comparePackedSizes(example.product, catalogue[example.product], example).candidates[0].model
-  );
-  assert.deepEqual(result, ['P04', 'P05', 'MB06', 'BM08']);
+  ]);
+  assert.deepEqual(Object.fromEntries(result), {
+    'folded-garment-0':'P04', 'folded-garment-1':'P05', 'boxed-jewelry':'MB06',
+    'boxed-accessory':'BM08', 'single-tee':'P03', 'folded-hoodie':'P05', 'two-garments':'P08'
+  });
 });
 
 test('length input works with the native controls-collection length property and deep links open the tool', () => {
