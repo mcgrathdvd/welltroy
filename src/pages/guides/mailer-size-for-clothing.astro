@@ -21,34 +21,59 @@ const exampleModels = catalogue.filter(([model]) => model in modelChecks);
 const sizingScenarios = ['folded-garment-0', 'folded-garment-1'].map(exampleId => ({
   exampleId, ...comparePackedSizes("poly-mailers", catalogue, packedSizeExamples[exampleId])
 }));
+const dimensions = (...values: number[]) => ({
+  cm: values.join(' × ') + ' cm',
+  inches: '≈ ' + values.map(n => (n / 2.54).toFixed(2)).join(' × ') + ' in'
+});
 const clothingExamples = [
   ['single-tee', 'One T-shirt'],
   ['folded-hoodie', 'One hoodie'],
   ['two-garments', 'Two garments']
 ].map(([id, label]) => {
   const {input, reference, candidates} = comparePackedSizes('poly-mailers', catalogue, packedSizeExamples[id]);
-  return {id, label, input, reference, candidate:candidates[0]};
+  return {
+    id, label, candidate: candidates[0],
+    packed: dimensions(input.width, input.length, input.thickness),
+    starting: dimensions(reference.width, reference.length),
+    href: `/products/poly-mailers/?size_example=${id}#size-comparison`
+  };
 });
-const schema = { "@context": "https://schema.org", "@type": "Article", headline: title, author: { "@id": `${site.origin}/#organization` }, publisher: { "@id": `${site.origin}/#organization` }, mainEntityOfPage: `${site.origin}${path}`, image: new URL(packing.imageFull, site.origin).toString(), datePublished: "2026-10-20", dateModified: "2026-12-27", inLanguage: "en" };
+const schema = { "@context": "https://schema.org", "@type": "Article", headline: title, author: { "@id": `${site.origin}/#organization` }, publisher: { "@id": `${site.origin}/#organization` }, mainEntityOfPage: `${site.origin}${path}`, image: new URL(packing.imageFull, site.origin).toString(), datePublished: "2026-10-20", dateModified: "2026-12-29", inLanguage: "en" };
 const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: site.origin }, { "@type": "ListItem", position: 2, name: "Buying Guides", item: `${site.origin}/guides/` }, { "@type": "ListItem", position: 3, name: "Clothing mailer size", item: `${site.origin}${path}` }] };
 ---
-<Layout title={`${title} | Welltroy`} description="Compare poly mailer sizes for a T-shirt, hoodie or two garments in cm and inches. Enter your folded pack measurements to shortlist samples before ordering." quoteProduct="poly-mailers" contactContext="Clothing mailer fit check" canonicalPath={path} schemas={[schema, breadcrumbs]} ogImage={packing.imageFull} ogImageAlt="Folded clothing being packed into a printed pink poly mailer">
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Buying Guides</a> / Clothing mailer size</div><p class="eyebrow">Clothing packaging guide</p><h1>{title}</h1><p class="lead">Fold and pack the garment as it will ship, then measure packed width, length and thickness. Compare those measurements with candidate mailers, allowing space for insertion and closure. Confirm usable inner dimensions and test a sample before ordering: the catalogue lists outer dimensions.</p><p class="muted">By Welltroy · Updated <time datetime="2026-12-27">27 December 2026</time></p><nav class="anchor-links" aria-label="In this guide"><a href="#size-chart">Size chart</a><a href="#sweatshirt">Sweatshirt sizing</a><a href="#measure">Measure</a><a href="#packing-reference">Packing reference</a><a href="#measurement-record">Record measurements</a><a href="#models">Compare models</a><a href="#film-thickness">Thickness units</a><a href="#film-thickness-check">Check film thickness</a><a href="#test">Test the fit</a><a href="#quote">Send a brief</a></nav></div></section>
+<Layout title={`${title} | Welltroy`} description="What size poly mailer fits clothes? Compare a folded T-shirt, hoodie and two-garment order in inches and cm. Check your measurements before ordering samples." quoteProduct="poly-mailers" contactContext="Clothing mailer fit check" canonicalPath={path} schemas={[schema, breadcrumbs]} ogImage={packing.imageFull} ogImageAlt="Folded clothing being packed into a printed pink poly mailer">
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Buying Guides</a> / Clothing mailer size</div><p class="eyebrow">Clothing packaging guide</p><h1>{title}</h1><p class="lead">For a T-shirt packed to {clothingExamples[0].packed.cm}, try a <strong>{clothingExamples[0].candidate.size}</strong> sample. The last number is the flap. Measure your own folded pack and check the usable opening before ordering.</p><p class="muted">By Welltroy · Updated <time datetime="2026-12-29">29 December 2026</time></p><nav class="anchor-links" aria-label="In this guide"><a href="#size-chart">Size chart</a><a href="#sweatshirt">Sweatshirt sizing</a><a href="#measure">Measure</a><a href="#packing-reference">Packing reference</a><a href="#measurement-record">Record measurements</a><a href="#models">Compare models</a><a href="#film-thickness">Thickness units</a><a href="#film-thickness-check">Check film thickness</a><a href="#test">Test the fit</a><a href="#quote">Send a brief</a></nav></div></section>
   <section class="section"><div class="container article-layout"><article class="article-main">
     <h2 id="size-chart">Which poly mailer size should I try?</h2>
     <p>Measure your folded order with the inner bag and inserts in place. For a first comparison, add the packed thickness and 2 cm of extra room to both width and length. Adjust the allowance in the calculator to suit your packing method.</p>
-    <p>These are hypothetical packs. The last column shows the first catalogue model to sample. The flap folds over the opening and adds no usable length.</p>
-    <div class="table-wrap" role="region" aria-label="Clothing mailer size examples" tabindex="0">
+    <p>These are hypothetical packs. Each example shows the first catalogue model to sample. The flap folds over the opening and adds no usable length.</p>
+    <div class="fit-cards">
+      {clothingExamples.map(({label,packed,starting,candidate,href}) => (
+        <section class="fit-card">
+          <h3>{label}</h3>
+          <dl>
+            <dt>Packed width × length × thickness</dt>
+            <dd>{packed.cm}<br /><small>{packed.inches}</small></dd>
+            <dt>Starting width × length</dt>
+            <dd>{starting.cm}<br /><small>{starting.inches}</small></dd>
+            <dt>Sample outer size + flap</dt>
+            <dd>{candidate.size}<br /><small>≈ {approximateInches(candidate.size)}</small></dd>
+          </dl>
+          <a class="text-link" href={href}>Try {candidate.model} in the calculator →</a>
+        </section>
+      ))}
+    </div>
+    <div class="table-wrap fit-table" role="region" aria-label="Clothing mailer size examples" tabindex="0">
       <table>
         <caption>Clothing examples with a 2 cm allowance per dimension</caption>
         <thead><tr><th scope="col">Order</th><th scope="col">Packed width × length × thickness</th><th scope="col">Starting width × length</th><th scope="col">Sample outer size + flap</th></tr></thead>
         <tbody>
-          {clothingExamples.map(({id,label,input,reference,candidate}) => (
+          {clothingExamples.map(({label,packed,starting,candidate,href}) => (
             <tr>
               <th scope="row">{label}</th>
-              <td>{input.width} × {input.length} × {input.thickness} cm</td>
-              <td>{reference.width} × {reference.length} cm</td>
-              <td><a class="text-link" href={`/products/poly-mailers/?size_example=${id}#size-comparison`}>Try {candidate.model} in the calculator →</a><br />{candidate.size}<br /><small>≈ {approximateInches(candidate.size)}</small></td>
+              <td>{packed.cm}<br /><small>{packed.inches}</small></td>
+              <td>{starting.cm}<br /><small>{starting.inches}</small></td>
+              <td><a class="text-link" href={href}>Try {candidate.model} in the calculator →</a><br />{candidate.size}<br /><small>≈ {approximateInches(candidate.size)}</small></td>
             </tr>
           ))}
         </tbody>
@@ -110,4 +135,15 @@ const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList
     <p>Tell us the garment type, packed width × length × thickness, items per parcel, candidate model if any, quantity per size and design, desired film and closure, print artwork, destination and target timing. If you do not know the mailer size, send packed item measurements and ask us to compare samples.</p><p>Download the <a href="/downloads/poly-mailer-logo-quote-brief.txt" download>editable poly mailer quote brief (.txt)</a> to record these details, then paste the completed brief into your enquiry or attach it with the artwork. Leave the model undecided if you need a sample recommendation.</p><p>After receiving proposals, use the <a href="/guides/compare-custom-mailer-quotes/">quote comparison worksheet</a> to check that each offer uses the same dimensions, single-wall film thickness and delivery scope.</p><a class="button" href="/quote/?product=poly-mailers#quote-form" data-quote-placement="content">Request a clothing mailer quote</a>
   </article><aside class="side-card"><p class="eyebrow">From the catalogue</p><h2>Related Packaging</h2><div class="guide-options"><a href="/products/poly-mailers/"><strong>Poly Mailers</strong><span>Compare listed models and ask for usable inner space</span></a><a href="/products/zipper-bags/"><strong>Zipper Bags</strong><span>Plan inner packaging before measuring the finished pack</span></a><a href="/products/poly-bubble-mailers/"><strong>Poly Bubble Mailers</strong><span>Consider cushioning for compact, sensitive contents</span></a></div><a class="text-link" href="/guides/custom-packaging-500-pieces/">See the custom quote checklist →</a></aside></div></section>
 </Layout>
-<style>.article-main{min-width:0}.article-main td{min-width:145px;vertical-align:top}.article-main th[scope="row"]{vertical-align:top}.article-main table{min-width:650px}.article-main li{margin:0 0 10px}.packing-reference{margin:28px 0;min-width:0}.packing-reference img{display:block;width:100%;height:auto;border-radius:12px}.packing-reference figcaption{font-size:.85rem;color:var(--muted);line-height:1.6;margin-top:10px}h2[id]{scroll-margin-top:120px}</style>
+<style>
+.fit-cards{display:none}
+@media(max-width:700px){
+  .article-main .fit-table{display:none}
+  .fit-cards{display:grid;gap:16px;margin:20px 0}
+  .fit-card{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+  .fit-card h3{margin:0}
+  .fit-card dt,.fit-card small{color:var(--muted);font-size:.875rem}
+  .fit-card dd{margin:3px 0 12px;line-height:1.45}
+  .fit-card a{display:inline-block;padding:10px 0}
+}
+.article-main{min-width:0}.article-main td{min-width:145px;vertical-align:top}.article-main th[scope="row"]{vertical-align:top}.article-main table{min-width:650px}.article-main li{margin:0 0 10px}.packing-reference{margin:28px 0;min-width:0}.packing-reference img{display:block;width:100%;height:auto;border-radius:12px}.packing-reference figcaption{font-size:.85rem;color:var(--muted);line-height:1.6;margin-top:10px}h2[id]{scroll-margin-top:120px}</style>

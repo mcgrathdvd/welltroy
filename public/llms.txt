@@ -1,36 +1,57 @@
 # Welltroy
 
-Welltroy supplies custom packaging for B2B buyers. The three core ranges are PE poly mailers, bubble mailers with plastic or kraft-paper exteriors, and garment zipper inner bags. Garment bags are primarily frosted with slider zippers; clear bags and PE or PVC options are also available. Use an outer shipping pack for garment zipper bags. The company contact is based in Shenzhen, China. Other catalogue ranges include paper bags, stand-up pouches, thermal labels and honeycomb paper rolls.
+> Welltroy supplies custom packaging for B2B buyers. The three core ranges are PE poly mailers, bubble mailers with plastic or kraft-paper exteriors, and garment zipper inner bags. Garment bags are primarily frosted with slider zippers; clear bags and PE or PVC options are also available. Use an outer shipping pack for garment zipper bags. The company contact is based in Shenzhen, China. Other catalogue ranges include paper bags, stand-up pouches, thermal labels and honeycomb paper rolls.
 
-Official website: https://welltroy.com/
-Company: Shenzhen Welltroy Technology Co., Ltd.
-Email: info@welltroy.com
+## Company and purchasing
 
-Important pages:
-- Product catalogue: https://welltroy.com/products/
-- Poly Mailers: https://welltroy.com/products/poly-mailers/
-- Frosted and Clear Garment Zipper Bags: https://welltroy.com/products/zipper-bags/
-- Kraft Bubble Mailers: https://welltroy.com/products/yellow-kraft-bubble-mailers/
-- Poly Bubble Mailers: https://welltroy.com/products/poly-bubble-mailers/
-- Metallic and Holographic Bubble Mailers: https://welltroy.com/products/metallic-bubble-mailers/
-- Buying Guides and FAQs: https://welltroy.com/guides/
-- Packaging by industry: https://welltroy.com/industries/
-- Buying process: https://welltroy.com/why-welltroy/
-- Mailer selection guide: https://welltroy.com/guides/choose-a-mailer/
-- Buyer FAQ: https://welltroy.com/faq/
-- Selected buyer reviews: https://welltroy.com/#buyer-reviews
-- Request a quote: https://welltroy.com/quote/
+- Shenzhen Welltroy Technology Co., Ltd. · info@welltroy.com
+- [Official website](https://welltroy.com/)
+- [Company profile and Shenzhen sales contact](https://welltroy.com/about/)
+- [Product catalogue and size references](https://welltroy.com/catalogue/)
+- [Order minimums, samples, payment and production timing](https://welltroy.com/ordering/)
+- [Supplier verification and production responsibilities](https://welltroy.com/why-welltroy/#supplier-verification)
+- [Materials and document scope](https://welltroy.com/materials-and-documents/)
+- [Selected buyer comments supplied by Welltroy](https://welltroy.com/reviews/)
+- [Buyer FAQ](https://welltroy.com/faq/)
+- [Request a quote](https://welltroy.com/quote/)
 
 Catalogue dimensions are starting points. Product-specific material, MOQ, production timing, compliance and shipping terms should be confirmed for each order.
-The website includes 10 catalogue ranges and 9 new product listings. The MOQ for poly mailers, bubble mailers and garment zipper bags is 500 pieces; confirm the quantity breakdown by size, color and design. Other product minimums vary; honeycomb paper starts at 1 roll (1 pc). Confirm the sales unit for thermal labels. A free initial design draft is offered within 24 hours after a clear brief. Samples are free. Preparation can take as little as 3 days after specifications and artwork are confirmed, with a delivery target within 7 days of confirmation depending on destination. Confirm the sample type and shipping arrangements, including any delivery charges, before dispatch. Bulk production is approximately 15–20 days after payment. T/T (bank transfer / wire transfer) is accepted.
+The website includes 10 catalogue ranges and 9 new product listings. The MOQ for poly mailers, bubble mailers and garment zipper bags is 500 pieces; confirm the quantity breakdown by size, color and design. Other product minimums vary; honeycomb paper starts at 1 roll (1 pc). Confirm the sales unit for thermal labels. A free initial design draft is offered within 24 hours after a clear brief. Samples are free. Preparation can take as little as 3 days after specifications and artwork are confirmed, with a delivery target within 7 days of confirmation depending on destination. Confirm the sample type and shipping arrangements, including any delivery charges, before dispatch. Bulk production is approximately 15–20 days after payment. Shipping time is additional. T/T (bank transfer / wire transfer) is accepted.
 
-New product listings:
-- https://welltroy.com/products/die-cut-handle-shipping-bags/
-- https://welltroy.com/products/pink-handle-mailers/
-- https://welltroy.com/products/yellow-kraft-bubble-mailers/
-- https://welltroy.com/products/custom-stand-up-pouches/
-- https://welltroy.com/products/printed-snack-pouches/
-- https://welltroy.com/products/custom-paper-hang-tags/
-- https://welltroy.com/products/kraft-padded-mailers/
-- https://welltroy.com/products/colored-honeycomb-paper-rolls/
-- https://welltroy.com/products/white-nut-pouches/
+## Product ranges
+
+- [All products](https://welltroy.com/products/)
+- [Poly Mailers](https://welltroy.com/products/poly-mailers/)
+- [Biodegradable Mailers](https://welltroy.com/products/biodegradable-mailers/)
+- [Poly Bubble Mailers](https://welltroy.com/products/poly-bubble-mailers/)
+- [Metallic and Holographic Bubble Mailers](https://welltroy.com/products/metallic-bubble-mailers/)
+- [Garment Zipper Bags](https://welltroy.com/products/zipper-bags/)
+- [Kraft Paper Bags](https://welltroy.com/products/kraft-paper-bags/)
+- [Paper & Gift Bags](https://welltroy.com/products/paper-gift-bags/)
+- [Stand-up Pouches](https://welltroy.com/products/stand-up-pouches/)
+- [Thermal Labels](https://welltroy.com/products/thermal-labels/)
+- [Honeycomb Paper Rolls](https://welltroy.com/products/honeycomb-paper-rolls/)
+
+## Additional products
+
+- [Die-cut Handle Shipping Bags](https://welltroy.com/products/die-cut-handle-shipping-bags/)
+- [Pink Handle Mailers](https://welltroy.com/products/pink-handle-mailers/)
+- [Yellow Kraft Bubble Mailers](https://welltroy.com/products/yellow-kraft-bubble-mailers/)
+- [Custom Stand Up Pouches](https://welltroy.com/products/custom-stand-up-pouches/)
+- [Printed Snack Pouches](https://welltroy.com/products/printed-snack-pouches/)
+- [Custom Paper Hang Tags](https://welltroy.com/products/custom-paper-hang-tags/)
+- [Kraft Padded Mailers](https://welltroy.com/products/kraft-padded-mailers/)
+- [Honeycomb Paper Color Options](https://welltroy.com/products/colored-honeycomb-paper-rolls/)
+- [White Printed Nut Pouches](https://welltroy.com/products/white-nut-pouches/)
+
+## Buyer guides
+
+- [Buying guides](https://welltroy.com/guides/)
+- [Packaging by industry](https://welltroy.com/industries/)
+- [Choose a mailer](https://welltroy.com/guides/choose-a-mailer/)
+- [T-shirt and hoodie mailer size chart](https://welltroy.com/guides/mailer-size-for-clothing/)
+- [Metallic versus holographic finishes](https://welltroy.com/guides/metallic-vs-holographic-bubble-mailers/)
+- [Honeycomb wrapping steps, roll width and cost calculator](https://welltroy.com/guides/honeycomb-paper-wrap-bottles-gifts/)
+- [Paper bag sizes, handles and print files](https://welltroy.com/guides/custom-paper-bag-size-handles-printing/)
+- [Compare custom mailer quotations](https://welltroy.com/guides/compare-custom-mailer-quotes/)
+- [Verify a packaging supplier](https://welltroy.com/guides/verify-packaging-bag-factory/)
