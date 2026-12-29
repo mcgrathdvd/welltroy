@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateHoneycombUsage as plan, estimatePaperCost } from '../src/honeycomb-usage.mjs';
+import { calculateHoneycombUsage as plan, estimatePaperCost, honeycombRollSize } from '../src/honeycomb-usage.mjs';
 import { honeycombQuoteQuantity, selectionGuidance } from '../src/quote-options.mjs';
 
 const inputs = { rollMetres: 50, drawCentimetres: 80, allowancePercent: 0, packs: 125 };
@@ -69,4 +69,11 @@ test('paper costs use complete roll yield and charge for whole rolls', () => {
   for (const price of ['-1','0','1,000','1e3','Infinity','0.00001','100000000']) {
     assert.throws(() => estimatePaperCost(order, price), RangeError);
   }
+});
+
+test('quote uses nominal width only when supplied and keeps the length basis', () => {
+  assert.equal(honeycombRollSize(50, ''), '50 m unexpanded roll length');
+  assert.equal(honeycombRollSize(50, '38'), '38 cm wide × 50 m unexpanded roll length');
+  assert.equal(honeycombRollSize(100, '40.5'), '40.5 cm wide × 100 m unexpanded roll length');
+  for (const width of ['0', '-1', 'bad', '38.33', '1001']) assert.throws(() => honeycombRollSize(50, width), RangeError);
 });

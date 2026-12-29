@@ -113,7 +113,7 @@ const searchTitles = {
   'biodegradable-mailers': 'Biodegradable Mailers | Sizes & Material Details | Welltroy',
   'poly-bubble-mailers': 'Custom Poly Bubble Mailers | MOQ 500 | Welltroy',
   'yellow-kraft-bubble-mailers': 'Custom Kraft Bubble Mailers | MOQ 500 | Welltroy',
-  'metallic-bubble-mailers': 'Holographic & Metallic Bubble Mailers | MOQ 500 | Welltroy',
+  'metallic-bubble-mailers': 'Wholesale Holographic & Metallic Bubble Mailers | Welltroy',
   'zipper-bags': 'Frosted & Clear Garment Zipper Bags | MOQ 500 | Welltroy',
   'kraft-paper-bags': 'Custom Kraft Paper Bags | Sizes & Logo Printing | Welltroy',
   'paper-gift-bags': 'Custom Paper Gift Bags | Sizes & Printing | Welltroy',
@@ -156,9 +156,9 @@ const publishedContentDates = {
   "kraft-paper-bags": "2026-12-28",
   "paper-gift-bags": "2026-12-28",
   "zipper-bags": "2026-11-29",
-  "metallic-bubble-mailers": "2026-12-26",
-  "honeycomb-paper-rolls": "2026-12-05",
-  "colored-honeycomb-paper-rolls": "2026-12-05"
+  "metallic-bubble-mailers": "2026-12-29",
+  "honeycomb-paper-rolls": "2026-12-29",
+  "colored-honeycomb-paper-rolls": "2026-12-29"
 };
 const contentModified = (isCoreMailerLanding ? "2026-12-06" : coreFaq ? "2026-11-30" : Object.hasOwn(sampleChecks, product.slug) ? "2026-11-29" : publishedContentDates[product.slug]) || (secondaryProject || product.slug === 'colored-honeycomb-paper-rolls' ? "2026-10-31" : primaryMailerSlugs.includes(product.slug) ? "2026-10-30" : undefined);
 const mailerComparison = [
@@ -236,6 +236,7 @@ const imageNote = honeycombVariant === "colors" ? "Photographed color examples. 
           <a class="button" href={hasQuoteBrief ? "#quote-brief" : `/quote/?product=${product.slug}#quote-form`} data-quote-placement="product-hero">{hasQuoteBrief ? "Choose Specs & Get a Quote" : "Request a Custom Quote"}</a>
           <a class="button button-secondary" href={`https://wa.me/${site.whatsapp}?text=${whatsappText}`} rel="noopener">Ask on WhatsApp</a>
         </div>
+        {product.slug === "metallic-bubble-mailers" && <p class="poly-fit-entry"><a href="#wholesale-pricing">Compare wholesale quantities and costs ↓</a></p>}
         {product.slug === "poly-mailers" && <p class="poly-fit-entry">Packing T-shirts or hoodies? <a href="/guides/mailer-size-for-clothing/">Measure your complete pack and compare candidate sizes →</a></p>}
         {isCoreMailerLanding && <nav class="product-detail-links" aria-label="Product buying guide">
           <a href="#catalogue-sizes">Compare sizes ↓</a>
@@ -269,6 +270,9 @@ const imageNote = honeycombVariant === "colors" ? "Photographed color examples. 
         <div class="guide-callout" id="roll-ordering" style="scroll-margin-top: 110px">
           <h2>Check Roll Availability &amp; Delivery</h2>
           <ChristmasHoneycomb stockNote />
+          <p>{honeycombVariant === "colors"
+            ? "Ask for a color sample in your chosen width and grade. Compare it with your approved swatch under the same lighting, then check for color transfer on the actual gift box or tissue."
+            : "For natural kraft honeycomb paper, compare the 30, 38, 40 and 50 cm catalogue widths. Ask which widths are available in your preferred roll length and confirm the paper weight before ordering."} <a href="/guides/honeycomb-paper-wrap-bottles-gifts/#roll-width">Check width with a bottle example →</a></p>
           <p>Orders start at one complete roll. Send your preferred width, unexpanded roll length, color, number of rolls, destination postcode and required arrival date. We’ll confirm what can ship in your chosen specification and estimate delivery.</p>
           <div class="button-row">
             <a class="button" href={`/quote/?product=${product.slug}#quote-form`} data-quote-placement="product-details">Check Availability &amp; Lead Time</a>

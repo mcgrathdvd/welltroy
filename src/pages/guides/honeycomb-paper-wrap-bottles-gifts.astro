@@ -4,12 +4,12 @@ import HoneycombMedia from "../../components/HoneycombMedia.astro";
 import { site } from "../../data.mjs";
 const path = "/guides/honeycomb-paper-wrap-bottles-gifts/";
 const title = "How to Use Honeycomb Packing Paper for Bottles and Gifts";
-const schema = { "@context": "https://schema.org", "@type": "Article", headline: title, author: { "@type": "Organization", name: "Welltroy" }, publisher: { "@type": "Organization", name: "Welltroy" }, mainEntityOfPage: `${site.origin}${path}`, datePublished: "2026-10-23", dateModified: "2026-12-26" };
+const schema = { "@context": "https://schema.org", "@type": "Article", headline: title, author: { "@type": "Organization", name: "Welltroy" }, publisher: { "@type": "Organization", name: "Welltroy" }, mainEntityOfPage: `${site.origin}${path}`, datePublished: "2026-10-23", dateModified: "2026-12-29" };
 const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: site.origin }, { "@type": "ListItem", position: 2, name: "Buying Guide", item: `${site.origin}/guides/` }, { "@type": "ListItem", position: 3, name: "Honeycomb paper wrap for bottles and gifts", item: `${site.origin}${path}` }] };
 ---
-<Layout title={`${title} | Welltroy`} description="Wrap bottles and gifts step by step. Use a packing trial to calculate packs per roll, whole rolls to buy and paper cost per pack from your supplier’s quote." quoteProduct="honeycomb-paper-rolls" contactContext="Honeycomb paper roll usage planning" canonicalPath={path} schemas={[schema, breadcrumbs]}>
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Buying Guide</a> / Honeycomb paper wrap</div><p class="eyebrow">Protective wrapping guide</p><h1>{title}</h1><p class="lead">Stretch the die-cut sheet to open its honeycomb cells, wrap the actual product with enough overlap to hold the layer in place, then place it in a correctly sized outer box. For bottles, ceramics and other fragile items, test the complete pack and shipping route. The wrap alone does not establish transit protection.</p><nav class="anchor-links" aria-label="In this guide"><a href="#steps">Wrapping steps</a><a href="#sizes">Roll options</a><a href="#roll-order-example">Roll quantity example</a><a href="#usage-calculator">Roll &amp; cost calculator</a><a href="#limits">Protection limits</a><a href="#quote">Quote brief</a></nav></div></section>
-  <section class="section"><div class="container article-layout"><article class="article-main"><p class="muted">By <a href="/about/">Welltroy</a> · Updated <time datetime="2026-12-26">26 December 2026</time></p>
+<Layout title={`${title} | Welltroy`} description="Wrap a bottle step by step, compare 30, 38, 40 and 50 cm rolls, and calculate packs per roll and cost per pack from a wrapping trial." quoteProduct="honeycomb-paper-rolls" contactContext="Honeycomb paper roll usage planning" canonicalPath={path} schemas={[schema, breadcrumbs]}>
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Buying Guide</a> / Honeycomb paper wrap</div><p class="eyebrow">Protective wrapping guide</p><h1>{title}</h1><p class="lead">Stretch the die-cut sheet to open its honeycomb cells, wrap the actual product with enough overlap to hold the layer in place, then place it in a correctly sized outer box. For bottles, ceramics and other fragile items, test the complete pack and shipping route. The wrap alone does not establish transit protection.</p><nav class="anchor-links" aria-label="In this guide"><a href="#steps">Wrapping steps</a><a href="#roll-width">Choose a roll width</a><a href="#roll-order-example">Roll quantity example</a><a href="#usage-calculator">Roll &amp; cost calculator</a><a href="#limits">Protection limits</a><a href="#quote">Quote brief</a></nav></div></section>
+  <section class="section"><div class="container article-layout"><article class="article-main"><p class="muted">By <a href="/about/">Welltroy</a> · Updated <time datetime="2026-12-29">29 December 2026</time></p>
     <div class="guide-callout" id="plan-roll-order">
       <h2>Estimate and Choose Your Rolls</h2>
       <p>Measure the unexpanded paper used per package, then estimate how many rolls to order. Start with one complete roll for a packing trial.</p>
@@ -24,6 +24,10 @@ const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList
     <HoneycombMedia variant="guide" />
     <p>When using a dispenser, check the roll width, outside diameter, core fit and pulling tension. If you plan to use tissue interleaf, ask whether the unit accepts a separate tissue roll and confirm which accessories are included.</p>
     <p><a class="text-link" href="/products/honeycomb-paper-rolls/#product-gallery">View honeycomb paper close-ups →</a></p>
+    <h2 id="roll-width">What width of honeycomb paper do I need for a bottle?</h2>
+    <p>Lay the bottle on its side with the base and neck facing the edges of the roll. Measure from base to cap and add the paper you want to fold over each end. Check that span on the <strong>opened sheet</strong>. Confirm the usable width under your normal pulling tension.</p>
+    <p><strong>Example for a 28 cm bottle.</strong> If your trial calls for 3 cm at each end, you need 28 + 3 + 3 = <strong>34 cm of usable width</strong>. A 30 cm roll falls short in this orientation. Try a 38 cm roll first. If the opened sheet measures only 33 cm across, test a wider roll or change the orientation and measure again.</p>
+    <p>The 3 cm folds are illustrative. Check coverage at the cap and base in your own pack. For the <a href="#usage-calculator">roll calculator</a>, measure how much paper you pull off the roll before stretching it, including overlap. This cut length goes around the bottle. Keep it separate from the roll width.</p>
     <h2 id="sizes">Compare the Listed Roll Options</h2>
     <p>The supplied product sheet lists widths of <strong>30, 38, 40 and 50 cm</strong>; lengths of <strong>30, 50, 100, 200 and 250 m</strong>; and <strong>natural, black and white</strong> at <strong>80 gsm</strong>. These are catalogue references. Confirm current width–length–color combinations, paper weight and tolerances in the quotation. The photos show additional color examples. Ask which colors are available for your chosen width and length.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Honeycomb paper selection checks"><table><thead><tr><th>Choice</th><th>How to decide</th><th>Confirm before ordering</th></tr></thead><tbody><tr><td>Width</td><td>Trial the sheet on the real item to check coverage across its height or circumference.</td><td>Chosen 30 / 38 / 40 / 50 cm option and usable paper width.</td></tr><tr><td>Roll length</td><td>Measure paper consumed per packed item during a trial.</td><td>Nominal length, measurement method and quantity in rolls.</td></tr><tr><td>Color and paper</td><td>Consider presentation and any surface-contact needs.</td><td>Current color, 80 gsm specification, interleaf and sample.</td></tr></tbody></table></div>
@@ -53,15 +57,16 @@ const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList
           <label for="draw-centimetres">Measured paper per pack (cm)<input id="draw-centimetres" name="drawCentimetres" type="number" inputmode="decimal" min="0.001" max="100000000" step="any" required aria-describedby="usage-basis" /></label>
           <label for="paper-allowance">Extra paper allowance (%)<input id="paper-allowance" name="allowancePercent" type="number" inputmode="decimal" min="0" max="100" step="any" value="0" required /></label>
           <label for="pack-quantity">Order quantity (complete packs)<input id="pack-quantity" name="packs" type="number" inputmode="numeric" min="1" max="10000000" step="1" required /></label>
+          <label for="trial-width">Roll width on label (cm, optional)<input id="trial-width" name="trialWidth" type="number" inputmode="decimal" min="0.1" max="1000" step="0.1" placeholder="e.g. 38" aria-describedby="usage-basis" /></label>
           <label for="roll-price">Price per roll (optional, your currency)<input id="roll-price" name="rollPrice" type="text" inputmode="decimal" maxlength="18" placeholder="Enter your quoted price" aria-describedby="usage-basis" /></label>
         </div>
-        <p id="usage-basis" class="muted">Enter a price without currency symbols or thousands separators. Leave it blank for quantities only. Use the same roll width and packing method as your trial. Enter your measurements; no catalogue option is selected automatically.</p>
+        <p id="usage-basis" class="muted">Width is for the quote only. If you change width, measure paper per pack again. Enter a price without currency symbols or thousands separators. Leave it blank for quantities only. Use the same roll width and packing method as your trial. Enter your measurements; no catalogue option is selected automatically.</p>
         <div class="usage-actions"><button class="button" type="submit">Calculate estimate</button><button class="usage-example" type="button" id="usage-example">Try a calculation example</button></div>
         <p id="usage-example-note" class="muted" hidden>Example only: a 50 m roll, 80 cm per pack, 10% extra paper and 120 packs. Replace these figures with your own trial and quoted specification.</p>
         <p id="usage-error" role="alert" hidden></p>
         <div id="usage-result" class="usage-result" role="status" aria-live="polite" aria-atomic="true" hidden></div>
         <div id="usage-quote-options" hidden>
-          <p>Carry the estimated quantity and unexpanded roll length to the roll you tested. Add the tested width and paper specification to your enquiry.</p>
+          <p>Your quote will include the estimated roll count, unexpanded length and any width you entered. Add your preferred color and paper grade before sending.</p>
           <div class="usage-actions">
             <a id="usage-quote" href="/quote/?product=honeycomb-paper-rolls#quote-form" data-estimate-product="honeycomb-paper-rolls" data-quote-placement="content">Use estimate for regular rolls →</a>
             <a href="/quote/?product=colored-honeycomb-paper-rolls#quote-form" data-estimate-product="colored-honeycomb-paper-rolls" data-quote-placement="content">Use estimate for colored rolls →</a>
@@ -84,7 +89,7 @@ const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList
 </Layout>
 <style>.article-main{min-width:0}.article-main li{margin:0 0 10px}.article-main td{min-width:145px;vertical-align:top}h2[id],h3[id]{scroll-margin-top:120px}.usage-tool{padding:24px;border:1px solid #d6ddd4;border-radius:16px;background:#f4f6f0;margin:24px 0}.usage-tool h3{margin-top:0}.usage-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.usage-inputs label{display:grid;gap:8px;font-weight:700;min-width:0}.usage-inputs input{width:100%;min-width:0;box-sizing:border-box;padding:12px;border:1px solid #728477;border-radius:6px;background:white;color:#173d2f;font:inherit}.usage-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.usage-example{font:inherit;text-decoration:underline;color:#173d2f;background:transparent;border:0;padding:12px 0;cursor:pointer}.usage-result{margin-top:20px;border-left:4px solid #b49b39;padding:14px;background:white;white-space:pre-line;font-weight:700}#usage-error{color:#8b251c;font-weight:700}.usage-tool [hidden]{display:none}@media(max-width:600px){.usage-tool{padding:18px}.usage-inputs{grid-template-columns:1fr}.usage-actions .button{width:100%}}</style>
 <script>
-  import { calculateHoneycombUsage, estimatePaperCost } from '../../honeycomb-usage.mjs';
+  import { calculateHoneycombUsage, estimatePaperCost, honeycombRollSize } from '../../honeycomb-usage.mjs';
   const form = document.querySelector<HTMLFormElement>('#honeycomb-usage-form');
   const result = document.querySelector<HTMLElement>('#usage-result');
   const error = document.querySelector<HTMLElement>('#usage-error');
@@ -118,7 +123,7 @@ const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList
             const params = new URLSearchParams({
               product: link.dataset.estimateProduct ?? '',
               rolls: String(plan.rollsNeeded),
-              size: `${rollMetres} m unexpanded roll length`
+              size: honeycombRollSize(rollMetres, data.get('trialWidth'))
             });
             link.href = `/quote/?${params}#quote-form`;
           }
@@ -132,7 +137,7 @@ const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList
     form.addEventListener('submit', event => { event.preventDefault(); calculate(); });
     form.addEventListener('input', () => { result.hidden = true; error.hidden = true; note.hidden = true; quoteOptions.hidden = true; });
     example.addEventListener('click', () => {
-      const values = { rollMetres: '50', drawCentimetres: '80', allowancePercent: '10', packs: '120', rollPrice: '' };
+      const values = { rollMetres: '50', drawCentimetres: '80', allowancePercent: '10', packs: '120', trialWidth: '', rollPrice: '' };
       for (const [name, value] of Object.entries(values)) {
         const input = form.elements.namedItem(name);
         if (input instanceof HTMLInputElement) input.value = value;

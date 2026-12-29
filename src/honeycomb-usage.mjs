@@ -25,3 +25,13 @@ export function estimatePaperCost({ packsPerRoll, rollsNeeded }, price) {
   const rollPrice = Number(input);
   return { perPack: rollPrice / packsPerRoll, purchaseTotal: rollPrice * rollsNeeded };
 }
+
+export function honeycombRollSize(metres, width) {
+  const length = `${metres} m unexpanded roll length`;
+  if (width === null || width === '') return length;
+  const cm = Number(width);
+  if (!(cm >= 0.1 && cm <= 1000 && Number.isInteger(cm * 10))) {
+    throw new RangeError('Enter a roll width from 0.1 to 1000 cm with at most one decimal place, or leave it blank.');
+  }
+  return `${cm} cm wide × ${length}`;
+}

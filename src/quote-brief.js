@@ -1,5 +1,5 @@
 import {
-  briefProducts, finishChoices, normalizeBrief, briefText, briefQuoteFields,
+  briefProducts, finishChoices, addWholesaleComparison, normalizeBrief, briefText, briefQuoteFields,
   readBrief, saveBrief, clearBrief, fieldsAfterProductChange, quoteFieldsAreEmpty
 } from './quote-brief.mjs';
 import { track } from './analytics.js';
@@ -97,6 +97,20 @@ function initializeBuilder(root) {
       track('select_size', { product_slug: product, model: current().model });
     }
   };
+  const wholesale = root.querySelector('[data-wholesale-example]');
+  if (wholesale && product === 'metallic-bubble-mailers') {
+    wholesale.hidden = false;
+    wholesale.addEventListener('click', event => {
+      const added = addWholesaleComparison(form.elements);
+      root.querySelector('[data-brief-delivery]').open = true;
+      if (added) changed(event);
+      status.textContent = added
+        ? 'Added 500 pieces with 1,000 and 3,000 as alternatives and requested itemized costs. Review the finish and quantities.'
+        : 'Your quantities and preferences were kept. Edit them below to compare prices.';
+      form.elements.finish.focus({ preventScroll: true });
+      form.elements.finish.scrollIntoView({ block: 'center' });
+    });
+  }
   form.addEventListener('input', changed);
   form.addEventListener('change', changed);
   const revealWhenReady = target => {

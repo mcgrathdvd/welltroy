@@ -118,6 +118,14 @@ export function briefText(brief, catalogue = {}) {
   ].join('\n');
 }
 
+export function addWholesaleComparison(fields) {
+  if (fields.quantity.value.trim() || fields.alternativeQuantities.value.trim()) return false;
+  fields.quantity.value = '500 pieces';
+  fields.alternativeQuantities.value = '1,000 and 3,000 pieces';
+  fields.itemizedQuote.checked = true;
+  return true;
+}
+
 export function briefQuoteFields(brief, catalogue = {}) {
   const b = normalizeBrief(brief);
   if (!b) return null;
