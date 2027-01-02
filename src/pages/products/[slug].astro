@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import { isCoreOrderProduct } from "../../core-order-policy.mjs";
 import ProductCard from "../../components/ProductCard.astro";
 import ProductGallery from "../../components/ProductGallery.astro";
+import HoneycombDemo from "../../components/HoneycombDemo.astro";
 import HoneycombMedia from "../../components/HoneycombMedia.astro";
 import ChristmasHoneycomb from "../../components/ChristmasHoneycomb.astro";
 import honeycombPhoto from "../../assets/honeycomb/roll-colors.jpg";
@@ -157,8 +158,8 @@ const publishedContentDates = {
   "paper-gift-bags": "2026-12-28",
   "zipper-bags": "2026-11-29",
   "metallic-bubble-mailers": "2026-12-29",
-  "honeycomb-paper-rolls": "2026-12-29",
-  "colored-honeycomb-paper-rolls": "2026-12-29"
+  "honeycomb-paper-rolls": "2027-01-02",
+  "colored-honeycomb-paper-rolls": "2027-01-02"
 };
 const contentModified = (isCoreMailerLanding ? "2026-12-06" : coreFaq ? "2026-11-30" : Object.hasOwn(sampleChecks, product.slug) ? "2026-11-29" : publishedContentDates[product.slug]) || (secondaryProject || product.slug === 'colored-honeycomb-paper-rolls' ? "2026-10-31" : primaryMailerSlugs.includes(product.slug) ? "2026-10-30" : undefined);
 const mailerComparison = [
@@ -267,6 +268,7 @@ const imageNote = honeycombVariant === "colors" ? "Photographed color examples. 
   {honeycombVariant ? (
     <section class="section section-soft" id="product-gallery" aria-labelledby="honeycomb-gallery-title">
       <div class="container">
+        <p><a class="text-link" href="#glass-demo">Watch the 25-second glass wrapping demo ↓</a></p>
         <div class="guide-callout" id="roll-ordering" style="scroll-margin-top: 110px">
           <h2>Check Roll Availability &amp; Delivery</h2>
           <ChristmasHoneycomb stockNote />
@@ -281,6 +283,7 @@ const imageNote = honeycombVariant === "colors" ? "Photographed color examples. 
         </div>
         <div class="section-head"><div><p class="eyebrow">Product views</p><h2 id="honeycomb-gallery-title">{honeycombVariant === "colors" ? "Paper Colors & Gift Wrapping" : "Honeycomb Paper in Use"}</h2></div></div>
         <HoneycombMedia variant={honeycombVariant} />
+        <HoneycombDemo variant={honeycombVariant} />
         <p><a class="text-link" href="/guides/honeycomb-paper-wrap-bottles-gifts/#steps">See the illustrated wrapping and buying guide →</a></p>
         <p><a class="text-link" href="/downloads/honeycomb-paper-packing-trial.txt" download>Download the packing trial record (TXT) ↓</a> Check coverage and paper used with the roll you plan to order.</p>
       </div>

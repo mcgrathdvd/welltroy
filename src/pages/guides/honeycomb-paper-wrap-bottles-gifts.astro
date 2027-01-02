@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import HoneycombDemo from "../../components/HoneycombDemo.astro";
 import HoneycombMedia from "../../components/HoneycombMedia.astro";
 import { site } from "../../data.mjs";
 const path = "/guides/honeycomb-paper-wrap-bottles-gifts/";
@@ -8,11 +9,13 @@ const schema = { "@context": "https://schema.org", "@type": "Article", headline:
 const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: site.origin }, { "@type": "ListItem", position: 2, name: "Buying Guide", item: `${site.origin}/guides/` }, { "@type": "ListItem", position: 3, name: "Honeycomb paper wrap for bottles and gifts", item: `${site.origin}${path}` }] };
 ---
 <Layout title={`${title} | Welltroy`} description="See how to stretch honeycomb packing paper, wrap a bottle and cover the neck and base in four illustrated steps. Estimate roll width and cost per pack." quoteProduct="honeycomb-paper-rolls" contactContext="Honeycomb paper roll usage planning" canonicalPath={path} schemas={[schema, breadcrumbs]}>
-  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Buying Guide</a> / Honeycomb paper wrap</div><p class="eyebrow">Protective wrapping guide</p><h1>{title}</h1><p class="lead">Stretch the paper until the cells open. Roll the bottle into the sheet, overlap the edges and fold the ends over the cap and base. Check the fit in the shipping box.</p><nav class="anchor-links" aria-label="In this guide"><a href="#steps">4 illustrated steps</a><a href="#roll-width">Roll width</a><a href="#roll-order-example">Order example</a><a href="#usage-calculator">Calculator</a><a href="#limits">Protection limits</a><a href="#quote">Quote brief</a></nav></div></section>
+  <section class="page-hero"><div class="container"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/">Buying Guide</a> / Honeycomb paper wrap</div><p class="eyebrow">Protective wrapping guide</p><h1>{title}</h1><p class="lead">Stretch the paper until the cells open. Roll the bottle into the sheet, overlap the edges and fold the ends over the cap and base. Check the fit in the shipping box.</p><nav class="anchor-links" aria-label="In this guide"><a href="#steps">4 illustrated steps</a><a href="#glass-demo">Glass video</a><a href="#roll-width">Roll width</a><a href="#roll-order-example">Order example</a><a href="#usage-calculator">Calculator</a><a href="#limits">Protection limits</a><a href="#quote">Quote brief</a></nav></div></section>
   <section class="section"><div class="container article-layout"><article class="article-main"><p class="muted">By <a href="/about/">Welltroy</a> · Updated <time datetime="2027-01-02">2 January 2027</time></p>
     <h2 id="steps">How to wrap a bottle in four steps</h2>
     <p>Measure from base to cap, allowing extra paper to fold over both ends. For a delicate finish, test a tissue layer between the item and the paper.</p>
+    <p class="muted">Bottle wrapping illustrations · <a href="#glass-demo">Watch the real glass wrapping demonstration</a></p>
     <HoneycombMedia variant="guide" />
+    <HoneycombDemo />
     <h3 id="wrapping-checks">What if the wrap comes loose?</h3>
     <p><strong>Flat cells:</strong> Open the sheet evenly before rolling. If the paper tears, reduce the tension and try a fresh piece.</p>
     <p><strong>Exposed bottle neck:</strong> Check the width of the opened sheet. If it reaches the cap but slips back, increase the overlap at the shoulder. If it falls short, try a <a href="#roll-width">wider roll</a>.</p>
@@ -83,7 +86,7 @@ const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList
       <a href="/quote/?product=honeycomb-paper-rolls#quote-form">Confirm the roll specification and request a quote →</a>
     </section>
     <h2 id="limits">Know What the Material Does Not Prove</h2>
-    <p>The expanded lattice can separate surfaces and add a wrapping layer. Its protection depends on paper specification, number of layers, carton fit, inserts, product mass and the shipping route. The supplied graphics make broad claims about impact resistance, strength, export treatment and environmental benefits without test methods or certification. We do not treat those as verified specifications. Ask for relevant evidence if such claims matter to your purchase.</p>
+    <p>The expanded lattice can separate surfaces and add a wrapping layer. Its protection depends on paper specification, number of layers, carton fit, inserts, product mass and the shipping route. The demonstration shows wrapping only. Before shipping fragile items, check for movement, contact between items and pressure on edges. Ask for test results that match the complete pack and route.</p>
 <h2 id="buyer-project">Turn the Trial into a Packing and Reorder Specification</h2>
     <p>A gift business may focus on presentation while the warehouse needs a repeatable method. Record the unexpanded paper drawn from the roll per completed order, expansion, overlap, interleaf, time and waste. Compare that consumption only with a quoted roll length on the same measurement basis. Keep a record of the selected roll width, paper weight and color. On reorders, compare the new roll against the approved specification and repeat a short packing trial if the paper or equipment changes.</p>
     <p>The <a href="/industries/homeware-gift-honeycomb-wrap/">homeware and gift wrapping project plan</a> connects the trial to carton checks, cost-per-pack inputs and replenishment. Orders start at <strong>1 complete roll (1 pc)</strong>, so you can trial the method before planning a larger quantity. Provide quantities in rolls, not individual cut sheets, and confirm delivery arrangements separately.</p>
